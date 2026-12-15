@@ -1,0 +1,40 @@
+/* Credits and 404 */
+.page__header {
+  display: flex;
+  align-items: center;
+  height: var(--header);
+}
+
+.page {
+  padding-block: var(--s7) var(--section);
+}
+
+.page__lead {
+  max-width: 34rem;
+  margin-block: var(--s4) var(--s6);
+}
+
+.page__link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.page__link:hover {
+  color: var(--orange);
+}
+
+.page__list {
+  max-width: 48rem;
+  margin-bottom: var(--s6);
+  border-top: 1px solid var(--line);
+}
+
+.page__list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--s4);
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}

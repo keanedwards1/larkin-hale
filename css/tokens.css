@@ -1,0 +1,53 @@
+@font-face {
+  font-family: "Hedvig Letters Serif";
+  src: url("/assets/fonts/hedvig-letters-serif.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/assets/fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  /* Colour: fog, eucalyptus, bridge orange */
+  --fog: #edf0ee;
+  --fog-deep: #dfe4e0;
+  --ink: #17211c;
+  --ink-soft: #55625b;
+  --eucalyptus: #1f2e27;
+  --sage: #a9bbaf;
+  --orange: #b8341f;
+  --line: rgb(23 33 28 / 0.18);
+  --line-dark: rgb(237 240 238 / 0.2);
+
+  /* Type */
+  --serif: "Hedvig Letters Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text: 1.0625rem;
+  --text-small: 0.9375rem;
+  --title: clamp(2.5rem, 1.5rem + 3.6vw, 5rem);
+  --name: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem);
+
+  /* Space */
+  --s1: 0.5rem;
+  --s2: 0.75rem;
+  --s3: 1rem;
+  --s4: 1.5rem;
+  --s5: 2rem;
+  --s6: 3rem;
+  --s7: 4.5rem;
+  --s8: 7rem;
+  --section: clamp(5rem, 3rem + 7vw, 9rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+  --gap: clamp(1rem, 0.5rem + 1.6vw, 2rem);
+  --header: 4.5rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --fast: 260ms;
+  --slow: 800ms;
+}

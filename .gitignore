@@ -1,0 +1,8 @@
+.DS_Store
+.vercel
+node_modules
+
+# Agent skills are restored from skills-lock.json
+.agents
+.claude
+.taste-skill

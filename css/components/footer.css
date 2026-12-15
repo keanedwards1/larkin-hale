@@ -1,0 +1,126 @@
+.footer {
+  position: relative;
+  padding-top: var(--section);
+  overflow: hidden;
+}
+
+.footer__title {
+  grid-column: 1 / span 8;
+  font-size: clamp(3rem, 1.4rem + 6.4vw, 7.5rem);
+  line-height: 0.98;
+}
+
+.footer__act {
+  grid-column: 9 / -1;
+  align-self: end;
+  justify-self: end;
+}
+
+.footer__cols {
+  row-gap: var(--s5);
+  margin-top: clamp(4rem, 9vw, 8rem);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line-dark);
+}
+
+.footer__cols > * {
+  grid-column: span 3;
+}
+
+.footer__cols > :last-child {
+  grid-column: 10 / -1;
+}
+
+/* Lines up with the 44px links beside it. */
+.footer__cols p {
+  padding-block: calc((2.75rem - 1.55em) / 2);
+}
+
+.footer__cols .link {
+  font-weight: 400;
+}
+
+.footer__nav {
+  display: flex;
+  gap: var(--s5);
+}
+
+/* The wordmark stands behind the sill. */
+.footer__mark {
+  display: flex;
+  justify-content: space-between;
+  height: 0.75em;
+  margin-top: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--sage);
+  font-family: var(--serif);
+  /* The word is 4.36em wide, so this fills the wrap. */
+  font-size: calc((100vw - 2 * var(--gutter)) / 4.46);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  user-select: none;
+}
+
+/* Optical edges: the ink of the C and the t, not their boxes, meets the margins. */
+.footer__mark :first-child {
+  margin-left: -0.025em;
+}
+
+.footer__mark :last-child {
+  letter-spacing: 0;
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--s5);
+  align-items: center;
+  padding-block: var(--s3);
+  color: var(--sage);
+  font-size: var(--text-small);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer__mark span {
+    transition: transform 1100ms calc(var(--n) * 45ms) var(--ease);
+  }
+
+  .footer__mark.is-waiting span {
+    transform: translateY(80%);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .footer__title,
+  .footer__act {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .footer__act {
+    margin-top: var(--s5);
+  }
+
+  .footer__cols > *,
+  .footer__cols > :last-child {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .footer__cols {
+    row-gap: var(--s2);
+  }
+
+  .footer__act,
+  .footer__act .button {
+    width: 100%;
+  }
+
+  .footer__cols > *,
+  .footer__cols > :last-child {
+    grid-column: 1 / -1;
+  }
+}

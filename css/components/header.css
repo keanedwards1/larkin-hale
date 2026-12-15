@@ -1,0 +1,143 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: var(--header);
+  transition: transform 480ms var(--ease);
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fog);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transition: opacity var(--fast) linear;
+}
+
+.header.is-solid::before {
+  opacity: 1;
+}
+
+.header.is-away:not(:focus-within) {
+  transform: translateY(-101%);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s5);
+  height: 100%;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-family: var(--serif);
+  font-size: 1.625rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* A bay window seen from above. */
+.wordmark__mark {
+  width: 1.75rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  font-size: var(--text-small);
+}
+
+.header__nav ul {
+  display: flex;
+  gap: var(--s5);
+}
+
+.menu-toggle {
+  display: none;
+  width: 3rem;
+  height: 3rem;
+  margin-right: -0.75rem;
+  place-items: center;
+}
+
+.menu-toggle__lines {
+  display: grid;
+  gap: 0.5rem;
+  width: 1.5rem;
+}
+
+.menu-toggle__lines i {
+  height: 1.5px;
+  background: currentcolor;
+  transition: transform 480ms var(--ease);
+}
+
+.menu-toggle--close .menu-toggle__lines i {
+  animation: cross-top 480ms 120ms var(--ease) both;
+}
+
+.menu-toggle--close .menu-toggle__lines i + i {
+  animation-name: cross-bottom;
+}
+
+@keyframes cross-top {
+  to {
+    transform: translateY(calc(0.25rem + 0.75px)) rotate(45deg);
+  }
+}
+
+@keyframes cross-bottom {
+  to {
+    transform: translateY(calc(-0.25rem - 0.75px)) rotate(-45deg);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .header__nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+}
+
+/* Without scripts the menu cannot open, so the links stay on show. */
+@media (max-width: 47.99rem) and (scripting: none) {
+  .header__nav {
+    display: flex;
+  }
+
+  .header__nav .button,
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* Wide screens put the wordmark over the window frame, so it gets its own plate. */
+@media (min-width: 48rem) {
+  .header .wordmark {
+    margin-left: -0.75rem;
+    padding-inline: 0.75rem;
+    background: var(--fog);
+  }
+}
+
+@media (scripting: none) {
+  .header::before {
+    opacity: 1;
+  }
+}

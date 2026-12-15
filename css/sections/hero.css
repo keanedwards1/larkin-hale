@@ -1,0 +1,224 @@
+/*
+  The photograph, the drawing and the words share one coordinate system:
+  the original photograph, 2000 x 1334. --u is one of its pixels on screen,
+  so calc(790 * var(--u)) always lands on the same spot in the room.
+*/
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 22rem;
+  overflow: hidden;
+  container-type: size;
+  background: var(--fog);
+}
+
+.hero__room {
+  --u: max(100cqw / 2000, 100cqh / 1334);
+  /* Keep the chimney breast in view on narrow screens, and never show an edge. */
+  --x: max(100cqw - 2000 * var(--u), 50cqw - 1180 * var(--u));
+  position: absolute;
+  inset: 0;
+}
+
+.hero__stage {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: calc(2000 * var(--u));
+  height: calc(1334 * var(--u));
+}
+
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* The tall file is a crop: it starts at 32% and is 54% wide. */
+@media (max-aspect-ratio: 3 / 4) {
+  .hero__photo {
+    left: 32%;
+    width: 54%;
+  }
+}
+
+.hero__sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+
+.hero__sheet .is-solid,
+.hero__planes path,
+.hero__paper {
+  fill: var(--fog);
+}
+
+.hero__planes path {
+  stroke: var(--fog);
+  stroke-width: 3;
+}
+
+.hero__paper {
+  stroke: none;
+  visibility: hidden;
+}
+
+/* After the entrance, a pane of the drawing stays over the photograph. */
+.hero.is-ready .hero__sheet {
+  visibility: visible;
+  clip-path: inset(50%);
+}
+
+.hero.is-ready .hero__paper {
+  visibility: visible;
+}
+
+.hero.is-ready .hero__planes {
+  display: none;
+}
+
+.hero__pane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1.5px solid var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero.is-ready .hero__pane {
+  opacity: 1;
+}
+
+.hero__text {
+  position: absolute;
+  top: max(128 * var(--u), var(--header) + 0.75rem);
+  left: max(var(--gutter), var(--x) + 792 * var(--u));
+  right: var(--gutter);
+  pointer-events: none;
+}
+
+.hero__title {
+  font-size: min(106 * var(--u), 14.6cqw);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.hero__title span {
+  display: block;
+  width: max-content;
+}
+
+.hero__actions {
+  margin-top: clamp(0.75rem, 24 * var(--u), 2.25rem);
+}
+
+.hero__actions > * {
+  pointer-events: auto;
+}
+
+.hero__more {
+  position: absolute;
+  bottom: max(var(--gutter), env(safe-area-inset-bottom));
+  left: var(--gutter);
+}
+
+@media (hover: hover) {
+  .hero__more:hover .button__arrow {
+    transform: translateY(4px);
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero:not(.is-ready) .hero__sheet {
+    visibility: visible;
+    animation: sheet-out 500ms 2500ms linear forwards;
+  }
+
+  .hero:not(.is-ready) .hero__lines path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation:
+      draw 1100ms calc(var(--d, 0) * 110ms) var(--ease-in-out) forwards,
+      lift 300ms calc(1650ms + var(--d, 0) * 60ms) linear forwards;
+  }
+
+  .d2 { --d: 1.5; }
+  .d3 { --d: 3; }
+  .d4 { --d: 3.5; }
+  .d5 { --d: 4; }
+  .d6 { --d: 4.5; }
+  .d7 { --d: 5; }
+  .d8 { --d: 5.5; }
+
+  .hero:not(.is-ready) .hero__planes path {
+    transform-box: fill-box;
+    transform-origin: var(--from);
+    animation: 900ms calc(1500ms + var(--p) * 90ms) var(--ease-in-out) forwards;
+    animation-name: var(--wipe);
+  }
+
+  .hero__title span,
+  .hero__actions,
+  .hero__more {
+    animation: rise 900ms calc(250ms + var(--n, 0) * 90ms) var(--ease) backwards;
+  }
+
+  .hero__photo {
+    animation: settle 2200ms 1300ms var(--ease) backwards;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lift {
+  to {
+    fill-opacity: 0;
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes wipe-x {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes wipe-y {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+@keyframes settle {
+  from {
+    filter: saturate(0.2) brightness(1.12);
+  }
+}

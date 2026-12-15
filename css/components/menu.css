@@ -1,0 +1,166 @@
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--fog);
+  perspective: 1400px;
+}
+
+.menu::backdrop {
+  background: none;
+}
+
+/* Two shutters, hinged on the screen's edges. */
+.menu__shutter {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(50% + 1px);
+  background: var(--eucalyptus);
+  transform-origin: left;
+  animation: shut-left 640ms var(--ease) both;
+}
+
+.menu__shutter + .menu__shutter {
+  inset: 0 0 0 auto;
+  transform-origin: right;
+  animation-name: shut-right;
+}
+
+.menu__inner {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  padding-bottom: max(var(--gutter), env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+}
+
+.menu__links {
+  align-self: center;
+  border-top: 1px solid var(--line-dark);
+}
+
+.menu__links li {
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.menu__links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding-block: clamp(0.5rem, 1.6svh, 1rem);
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 13vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.menu__links img,
+.menu__links svg {
+  width: clamp(5.5rem, 30vw, 8rem);
+  height: clamp(4rem, 11svh, 6rem);
+  object-fit: cover;
+}
+
+.menu__links svg {
+  padding: 1.25rem;
+  background: var(--orange);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.25;
+}
+
+.menu__foot {
+  display: grid;
+  gap: var(--s3);
+  padding-top: var(--s4);
+}
+
+.menu__foot .button {
+  width: 100%;
+}
+
+.menu__links li,
+.menu__foot,
+.menu__bar .wordmark {
+  animation: menu-in 620ms calc(260ms + var(--i, 0) * 60ms) var(--ease) both;
+}
+
+.menu__links li:nth-child(2) {
+  --i: 1;
+}
+
+.menu__links li:nth-child(3) {
+  --i: 2;
+}
+
+.menu__foot {
+  --i: 3;
+}
+
+.menu.is-closing .menu__shutter {
+  animation: open-left 420ms var(--ease-in-out) both;
+}
+
+.menu.is-closing .menu__shutter + .menu__shutter {
+  animation-name: open-right;
+}
+
+.menu.is-closing .menu__inner {
+  opacity: 0;
+  transition: opacity 160ms linear;
+}
+
+@keyframes shut-left {
+  from {
+    transform: rotateY(92deg);
+  }
+}
+
+@keyframes shut-right {
+  from {
+    transform: rotateY(-92deg);
+  }
+}
+
+@keyframes open-left {
+  to {
+    transform: rotateY(92deg);
+  }
+}
+
+@keyframes open-right {
+  to {
+    transform: rotateY(-92deg);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu *,
+  .menu.is-closing * {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    transition: none !important;
+  }
+}

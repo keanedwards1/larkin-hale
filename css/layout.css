@@ -1,0 +1,43 @@
+.wrap {
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.title {
+  font-size: var(--title);
+}
+
+.on-dark {
+  --focus: #fff;
+  background: var(--eucalyptus);
+  color: var(--fog);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  top: var(--s2);
+  left: var(--gutter);
+  z-index: 30;
+  padding: var(--s2) var(--s4);
+  background: var(--ink);
+  color: var(--fog);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
