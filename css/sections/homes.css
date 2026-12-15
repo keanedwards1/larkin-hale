@@ -1,0 +1,56 @@
+.homes {
+  padding-block: calc(var(--header) + clamp(2rem, 6vw, 5rem)) var(--section);
+}
+
+.homes__title {
+  max-width: 12em;
+}
+
+.homes__list {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 5rem) var(--gap);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.card {
+  grid-column: span 5;
+}
+
+.card--wide {
+  grid-column: span 7;
+}
+
+.card a {
+  display: block;
+}
+
+/* Cards in a row share one height, so the names line up. */
+.card .drawn {
+  height: clamp(16rem, 38vw, 38rem);
+}
+
+.card__name {
+  margin-top: var(--s3);
+  font-size: var(--name);
+}
+
+.card__type {
+  color: var(--ink-soft);
+}
+
+/* The third row: two homes of equal weight. */
+.card:nth-child(n + 3):nth-child(-n + 4) {
+  grid-column: span 6;
+}
+
+@media (max-width: 47.99rem) {
+  .homes__list > .card:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .card .drawn {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}

@@ -1,0 +1,202 @@
+.home {
+  padding-top: calc(var(--header) + clamp(1.5rem, 4vw, 3.5rem));
+}
+
+.home__head {
+  align-items: end;
+  row-gap: var(--s3);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.home__name {
+  grid-column: 1 / span 7;
+  font-size: clamp(3rem, 1.2rem + 7vw, 8rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.home__text {
+  grid-column: 8 / -1;
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+.home__facts {
+  row-gap: var(--s3);
+  padding-block: var(--s5);
+}
+
+.home__facts > div {
+  grid-column: span 4;
+}
+
+.home__facts dt {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.home__facts dd {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+}
+
+.home__facts .link {
+  min-height: 2rem;
+  font-weight: 400;
+}
+
+.home__shots {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: var(--s6);
+}
+
+.shot {
+  overflow: hidden;
+}
+
+.shot img {
+  width: 100%;
+}
+
+.shot--full {
+  grid-column: 1 / -1;
+}
+
+/* Pairs share a row at one height, whatever shape the photographs are. */
+.shot--left,
+.shot--right {
+  height: clamp(20rem, 56vw, 54rem);
+}
+
+.shot--left img,
+.shot--right img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.shot--left {
+  grid-column: span 5;
+}
+
+.shot--right {
+  grid-column: span 7;
+}
+
+.home__materials {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  column-gap: var(--gap);
+  padding-block: var(--section);
+}
+
+.home__sub {
+  font-size: var(--name);
+}
+
+/* Two samples or four, they fill the row. */
+.home__materials .tiles {
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+}
+
+.next {
+  --focus: #fff;
+  position: relative;
+  display: block;
+  height: clamp(22rem, 78svh, 52rem);
+  overflow: hidden;
+  color: var(--fog);
+}
+
+.next .drawn {
+  height: 100%;
+}
+
+.next .drawn::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgb(16 24 20 / 0.82));
+}
+
+.next__text {
+  position: absolute;
+  right: 0;
+  bottom: clamp(1.5rem, 4vw, 3.5rem);
+  left: 0;
+  display: grid;
+}
+
+.next__name {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 1.2rem + 5.4vw, 6.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.next__arrow {
+  width: 0.7em;
+  height: 0.7em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 0.9;
+  transition: transform 520ms var(--ease);
+}
+
+.next:focus-visible {
+  outline-offset: -8px;
+}
+
+@media (hover: hover) {
+  .next:hover .next__arrow {
+    transform: translateX(0.2em);
+  }
+
+  /* The drawing has already filled in, so hovering does not bring it back. */
+  .next:hover .develops.is-seen .drawn__sheet {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .home__name,
+  .home__text,
+  .home__facts > div {
+    grid-column: 1 / -1;
+  }
+
+  .home__facts > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--s2);
+    border-top: 1px solid var(--line);
+  }
+
+  .home__facts dd {
+    font-size: 1.125rem;
+  }
+
+  .home .compare__frame {
+    aspect-ratio: 4 / 5;
+    max-height: 70svh;
+  }
+
+  .home__materials {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s4);
+  }
+
+  .home__shots > .shot:nth-child(n) {
+    grid-column: 1 / -1;
+    height: auto;
+  }
+}
