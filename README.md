@@ -4,11 +4,15 @@ A sample site for a fictional interior design studio in San Francisco. It is pla
 
 ## Run it
 
-Paths start at the site root, so use a local server instead of opening a file directly:
+```
+npm run dev
+```
 
-```
-npx serve .
-```
+Then open http://localhost:3000. There is nothing to install. You need Node 20 or later.
+
+It follows `vercel.json`, so addresses, headers and the 404 page work as they do on the live site. Open pages reload when you save a file.
+
+Opening a file directly won't work, because paths start at the site root. VS Code's Live Server shows the homepage, but links such as `/services` fail there because it doesn't support clean addresses.
 
 ## Pages
 
@@ -45,6 +49,7 @@ To add a page, copy an existing one, keep its `<!-- partial:... -->` marks, and 
 | `css/sections/` | Parts that belong to one page |
 | `js/main.js` | Loads each script only where its part of the page exists |
 | `js/modules/` | One file for each interactive part |
+| `scripts/dev.mjs` | Runs the site on your computer |
 | `scripts/images.mjs` | Builds photos, line drawings and material samples |
 | `vercel.json` | Clean addresses, caching and security headers |
 

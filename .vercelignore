@@ -4,3 +4,5 @@ scripts
 README.md
 skills-lock.json
 partials
+package.json
+package-lock.json
