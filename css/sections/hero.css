@@ -88,16 +88,6 @@
   display: none;
 }
 
-/* Fog at the top of the photograph, so the header reads over the dark window frames. */
-.hero__room::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: calc(var(--header) * 2.1);
-  background: linear-gradient(rgb(237 240 238 / 0.86), rgb(237 240 238 / 0.74) 42%, rgb(237 240 238 / 0));
-  pointer-events: none;
-}
-
 .hero__pane {
   position: absolute;
   top: 0;
