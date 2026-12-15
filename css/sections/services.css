@@ -1,0 +1,184 @@
+.services {
+  padding-block: calc(var(--header) + clamp(2rem, 6vw, 5rem)) var(--section);
+}
+
+.services__title {
+  max-width: 13em;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.service {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: var(--s4) clamp(1.5rem, 5vw, 5rem);
+  scroll-margin-top: var(--s4);
+}
+
+.service + .service {
+  margin-top: clamp(4rem, 9vw, 9rem);
+}
+
+.service .drawn {
+  height: min(50vw, 78svh);
+}
+
+/* The middle one faces the other way. */
+.service:nth-of-type(2) {
+  grid-template-columns: 5fr 7fr;
+}
+
+.service:nth-of-type(2) .drawn {
+  order: 2;
+}
+
+.service__name {
+  font-size: clamp(2.25rem, 1.2rem + 2.8vw, 4rem);
+}
+
+.service__lead {
+  max-width: 26rem;
+  margin-top: var(--s3);
+}
+
+.service__list {
+  margin-block: var(--s5) var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.service__list li {
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.steps {
+  padding-block: var(--section);
+}
+
+.steps__list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--gap);
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.step {
+  position: relative;
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line-dark);
+}
+
+.step__icon {
+  width: clamp(4rem, 7vw, 6.5rem);
+  margin-bottom: var(--s5);
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.step__name {
+  margin-bottom: var(--s1);
+  font-size: var(--name);
+}
+
+.step p {
+  color: #c9d5cd;
+  text-wrap: pretty;
+}
+
+/* One line crosses the steps and draws each picture as it passes. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .steps__list {
+      view-timeline: --steps;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      inset: -1px calc(-1 * var(--gap)) auto 0;
+      height: 2px;
+      background: var(--orange);
+      transform-origin: left;
+      animation: cross linear both;
+    }
+
+    .step:last-child::before {
+      right: 0;
+    }
+
+    .step__icon path {
+      stroke-dasharray: 1;
+      animation: trace linear both;
+    }
+
+    .step::before,
+    .step__icon path {
+      animation-timeline: --steps;
+      animation-range: cover calc(22% + var(--i, 0) * 7%) cover calc(30% + var(--i, 0) * 7%);
+    }
+
+    .step:nth-child(2) { --i: 1; }
+    .step:nth-child(3) { --i: 2; }
+    .step:nth-child(4) { --i: 3; }
+    .step:nth-child(5) { --i: 4; }
+  }
+}
+
+@keyframes cross {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .steps__list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    column-gap: var(--s4);
+    padding-block: var(--s4);
+  }
+
+  .step__icon {
+    grid-row: 1 / span 2;
+    width: 4.5rem;
+    margin: 0;
+  }
+
+  .step::before {
+    right: 0;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .service,
+  .service:nth-of-type(2) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service .drawn {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .service:nth-of-type(2) .drawn {
+    order: 0;
+  }
+
+  .service__list {
+    margin-top: var(--s4);
+  }
+}

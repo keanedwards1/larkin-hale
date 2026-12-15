@@ -1,0 +1,104 @@
+.materials {
+  padding-block: calc(var(--header) + clamp(2rem, 6vw, 5rem)) var(--section);
+}
+
+.materials__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2) var(--s5);
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.tiles--wall li {
+  scroll-margin-top: var(--s4);
+}
+
+.tiles--wall li:target .tile span {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+/* The sample pulls back until the whole room is in view. */
+.zoom {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--ink);
+}
+
+.zoom::backdrop {
+  background: var(--fog);
+}
+
+.zoom[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.zoom__stage {
+  position: relative;
+}
+
+.zoom__photo {
+  position: absolute;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform, clip-path;
+}
+
+.zoom__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding-block: var(--s3);
+  background: var(--fog);
+}
+
+.zoom__bar p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--s4);
+}
+
+.zoom__name {
+  font-family: var(--serif);
+  font-size: var(--name);
+}
+
+.zoom__close {
+  display: grid;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zoom::backdrop {
+    animation: zoom-in 420ms linear both;
+  }
+
+  .zoom__bar {
+    animation: zoom-in 420ms 480ms linear both;
+  }
+
+  .zoom.is-closing::backdrop,
+  .zoom.is-closing .zoom__bar {
+    opacity: 0;
+    animation: none;
+    transition: opacity 420ms 120ms linear;
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+  }
+}

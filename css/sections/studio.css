@@ -1,0 +1,209 @@
+.studio {
+  row-gap: clamp(2.5rem, 6vw, 6rem);
+  padding-block: calc(var(--header) + clamp(2rem, 6vw, 5rem)) var(--section);
+}
+
+.studio__title {
+  grid-column: 1 / span 6;
+  font-size: clamp(3rem, 1.2rem + 7vw, 8rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.studio__lead {
+  grid-column: 7 / -1;
+  align-self: end;
+  max-width: 34rem;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  text-wrap: pretty;
+}
+
+.studio__draw {
+  grid-column: 1 / -1;
+}
+
+.studio__draw img {
+  width: 100%;
+  height: min(62vw, 82svh);
+  object-fit: cover;
+}
+
+.studio__samples {
+  grid-column: 1 / span 5;
+}
+
+.studio__bench {
+  grid-column: 6 / -1;
+  align-self: end;
+}
+
+.studio__samples img,
+.studio__bench img {
+  width: 100%;
+  height: clamp(16rem, 36vw, 34rem);
+  object-fit: cover;
+}
+
+.studio__samples p,
+.studio__bench p {
+  max-width: 24rem;
+  margin-top: var(--s3);
+}
+
+/* Map */
+.map {
+  overflow: clip;
+}
+
+.map__inner {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  column-gap: var(--s5);
+  align-items: center;
+  padding-block: var(--section);
+}
+
+.map__homes {
+  margin-top: var(--s6);
+}
+
+.map__homes a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--sage);
+  transition: color var(--fast) linear;
+}
+
+.map__homes li:first-child a {
+  border-top: 1px solid var(--line-dark);
+}
+
+.map__name {
+  color: var(--fog);
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem);
+  line-height: 1.2;
+}
+
+.map__homes a:hover,
+.map__homes a.is-on {
+  color: var(--fog);
+}
+
+.map__sheet {
+  position: relative;
+}
+
+.map__drawing {
+  width: 100%;
+  /* The land runs on past the edge of the drawing. */
+  mask-image: linear-gradient(transparent, #000 14%);
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.map__far {
+  fill: #26362e;
+}
+
+.map__land {
+  fill: #2e4037;
+  stroke: var(--sage);
+  stroke-width: 1.5;
+}
+
+.map__bridge {
+  stroke: #e8654e;
+  stroke-width: 4;
+}
+
+.map__studio path {
+  fill: var(--fog);
+}
+
+.map__studio .map__lead {
+  fill: none;
+  stroke: var(--fog);
+  stroke-width: 1.5;
+}
+
+.map__studio text {
+  fill: var(--fog);
+  font: 500 24px var(--sans);
+  text-anchor: end;
+}
+
+.map__dot {
+  fill: #e8654e;
+}
+
+.map__ring {
+  stroke: #e8654e;
+  stroke-width: 2.5;
+  opacity: 0;
+  transform: scale(0.3);
+  transform-origin: inherit;
+  transition:
+    transform 520ms var(--ease),
+    opacity 200ms linear;
+}
+
+.map__pin.is-on .map__ring {
+  opacity: 1;
+  transform: none;
+}
+
+/* The chosen home appears out at sea, where there is room. */
+.map__photos {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 44%;
+  aspect-ratio: 3 / 2;
+}
+
+.map__photos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.map__photos img.is-on {
+  visibility: visible;
+}
+
+@media (max-width: 63.99rem) {
+  .map__inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s6);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .studio__title,
+  .studio__lead,
+  .studio__samples,
+  .studio__bench {
+    grid-column: 1 / -1;
+  }
+
+  .studio__draw img {
+    height: auto;
+  }
+
+  /* The drawing shrinks on a phone, so its one word grows. */
+  .map__studio text {
+    font-size: 44px;
+  }
+
+  .map__studio .map__lead {
+    display: none;
+  }
+}
