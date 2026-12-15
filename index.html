@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Casement, interior design in San Francisco</title>
-  <meta name="description" content="Casement is an interior design studio in San Francisco. See recent homes and walk through a flat in Cole Valley, room by room.">
+  <title>Larkin Hale, interior design in San Francisco and Marin</title>
+  <meta name="description" content="Larkin Hale is an interior design studio in San Francisco. See recent homes, then move the sun through a flat in Cole Valley.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Larkin Hale, interior design in San Francisco and Marin">
+  <meta property="og:description" content="See recent homes, then move the sun through a flat in Cole Valley.">
+  <meta property="og:image" content="/assets/images/hero/hero-1280.webp">
+  <!-- partial:head -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#edf0ee">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Casement, interior design in San Francisco">
-  <meta property="og:description" content="See recent homes and walk through a flat in Cole Valley, room by room.">
-  <meta property="og:image" content="/assets/images/hero/hero-1280.webp">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/hedvig-letters-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,30 +19,110 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/components/button.css">
+  <link rel="stylesheet" href="/css/components/drawn.css">
   <link rel="stylesheet" href="/css/components/header.css">
+  <link rel="stylesheet" href="/css/components/mega.css">
   <link rel="stylesheet" href="/css/components/menu.css">
   <link rel="stylesheet" href="/css/components/footer.css">
+  <script type="module" src="/js/main.js"></script>
+  <!-- /partial:head -->
+  <link rel="stylesheet" href="/css/components/plan.css">
   <link rel="stylesheet" href="/css/sections/hero.css">
   <link rel="stylesheet" href="/css/sections/work.css">
   <link rel="stylesheet" href="/css/sections/rooms.css">
-  <script type="module" src="/js/main.js"></script>
 </head>
 <body>
+  <!-- partial:header -->
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="header">
+    <div class="header__sheet"></div>
     <div class="wrap header__bar">
-      <a class="wordmark" href="/" aria-label="Casement, home">
+      <a class="wordmark" href="/" aria-current="page" aria-label="Larkin Hale, home">
         <svg class="wordmark__mark" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 1 8 13H20L27 1"/></svg>
-        Casement
+        Larkin Hale
       </a>
-      <nav class="header__nav" aria-label="Main">
-        <ul>
-          <li><a class="link link--quiet" href="#work"><span>Work</span></a></li>
-          <li><a class="link link--quiet" href="#rooms"><span>Rooms</span></a></li>
-          <li><a class="link link--quiet" href="#contact"><span>Contact</span></a></li>
+      <nav class="nav" aria-label="Main">
+        <ul class="nav__list">
+          <li class="nav__item" data-mega>
+            <a class="nav__link" href="/work">Work</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-work" aria-label="Work menu">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+            </button>
+            <div class="mega wrap" id="mega-work">
+              <div class="mega__grid">
+                <ul class="mega__homes">
+                  <li><a href="/work/mill-valley"><span class="mega__name">Mill Valley</span> <span class="mega__type">House in the trees</span></a></li>
+                  <li><a href="/work/bernal-heights"><span class="mega__name">Bernal Heights</span> <span class="mega__type">Hillside house</span></a></li>
+                  <li><a href="/work/twin-peaks"><span class="mega__name">Twin Peaks</span> <span class="mega__type">New build</span></a></li>
+                  <li><a href="/work/st-francis-wood"><span class="mega__name">St. Francis Wood</span> <span class="mega__type">Family house</span></a></li>
+                  <li><a href="/work/cole-valley"><span class="mega__name">Cole Valley</span> <span class="mega__type">Flat</span></a></li>
+                  <li><a href="/work/point-reyes"><span class="mega__name">Point Reyes</span> <span class="mega__type">Weekend house</span></a></li>
+                </ul>
+                <div class="mega__stage" aria-hidden="true">
+                  <img src="/assets/images/work/millvalley-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                  <img src="/assets/images/work/bernal-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                  <img src="/assets/images/work/twinpeaks-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                  <img src="/assets/images/work/stfrancis-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                  <img src="/assets/images/rooms/living-640.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                  <img src="/assets/images/work/pointreyes-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                </div>
+                <p class="mega__foot"><a class="link" href="/work"><span>All homes</span></a></p>
+              </div>
+            </div>
+          </li>
+          <li class="nav__item" data-mega>
+            <a class="nav__link" href="/services">Services</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-services" aria-label="Services menu">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+            </button>
+            <div class="mega wrap" id="mega-services">
+              <ul class="mega__cards">
+                <li><a class="mega__card" href="/services#whole-homes">
+                  <span class="drawn"><img src="/assets/images/work/millvalley-kitchen-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></span>
+                  <span class="mega__name">Whole homes</span>
+                  <span class="mega__type">Every room, from plans to lamps</span>
+                </a></li>
+                <li><a class="mega__card" href="/services#kitchens-and-baths">
+                  <span class="drawn"><img src="/assets/images/services/kitchen-640.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></span>
+                  <span class="mega__name">Kitchens and baths</span>
+                  <span class="mega__type">Layout, cabinets, stone</span>
+                </a></li>
+                <li><a class="mega__card" href="/services#furnishing">
+                  <span class="drawn"><img src="/assets/images/services/furnish-640.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></span>
+                  <span class="mega__name">Furnishing</span>
+                  <span class="mega__type">Furniture, rugs, lamps</span>
+                </a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav__item" data-mega>
+            <a class="nav__link" href="/studio">Studio</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-studio" aria-label="Studio menu">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+            </button>
+            <div class="mega wrap" id="mega-studio">
+              <ul class="mega__cards">
+                <li><a class="mega__card" href="/studio">
+                  <span class="drawn"><img src="/assets/images/studio/drawing-640.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></span>
+                  <span class="mega__name">The studio</span>
+                  <span class="mega__type">How we work, and where</span>
+                </a></li>
+                <li><a class="mega__card" href="/materials">
+                  <span class="mega__swatches"><img src="/assets/images/swatches/leather.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/slate.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/weaving.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/oak.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/knit.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/travertine.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/herringbone.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/velvet.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+                  <span class="mega__name">Materials</span>
+                  <span class="mega__type">Pick one, see the room it&rsquo;s in</span>
+                </a></li>
+                <li><a class="mega__card" href="/contact">
+                  <span class="mega__letter"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M1 1H47V31H1ZM1 1 24 18 47 1"/></svg></span>
+                  <span class="mega__name">Contact</span>
+                  <span class="mega__type">Mission District, San Francisco</span>
+                </a></li>
+              </ul>
+            </div>
+          </li>
         </ul>
-        <a class="button" href="mailto:hello@casement.example">
+        <a class="button" href="/contact">
           Start a project
           <svg class="button__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
         </a>
@@ -57,30 +138,49 @@
     <div class="menu__shutter"></div>
     <div class="menu__inner wrap">
       <div class="menu__bar">
-        <a class="wordmark" href="#main" aria-label="Casement, back to top">
+        <a class="wordmark" href="/" aria-current="page" aria-label="Larkin Hale, home">
           <svg class="wordmark__mark" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 1 8 13H20L27 1"/></svg>
-          Casement
+          Larkin Hale
         </a>
         <button class="menu-toggle menu-toggle--close" type="button" aria-label="Close menu">
           <span class="menu-toggle__lines"><i></i><i></i></span>
         </button>
       </div>
-      <nav aria-label="Menu" class="menu__links">
-        <ul>
-          <li><a href="#work">Work <img src="/assets/images/work/bernal-900.webp" width="900" height="600" alt="" loading="lazy"></a></li>
-          <li><a href="#rooms">Rooms <img src="/assets/images/rooms/bedroom-640.webp" width="640" height="427" alt="" loading="lazy"></a></li>
-          <li><a href="#contact">Contact <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M1 1H47V31H1ZM1 1 24 18 47 1"/></svg></a></li>
-        </ul>
+      <nav class="menu__links" aria-label="Menu">
+          <details class="menu__group" name="menu">
+            <summary>Work <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17"/><path d="M10 3V17"/></svg></summary>
+            <ul class="menu__rail">
+              <li><a href="/work/mill-valley"><img src="/assets/images/work/millvalley-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> Mill Valley</a></li>
+              <li><a href="/work/bernal-heights"><img src="/assets/images/work/bernal-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> Bernal Heights</a></li>
+              <li><a href="/work/twin-peaks"><img src="/assets/images/work/twinpeaks-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> Twin Peaks</a></li>
+              <li><a href="/work/st-francis-wood"><img src="/assets/images/work/stfrancis-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> St. Francis Wood</a></li>
+              <li><a href="/work/cole-valley"><img src="/assets/images/rooms/living-640.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> Cole Valley</a></li>
+              <li><a href="/work/point-reyes"><img src="/assets/images/work/pointreyes-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> Point Reyes</a></li>
+            </ul>
+            <a class="link menu__all" href="/work"><span>All homes</span></a>
+          </details>
+          <details class="menu__group" name="menu">
+            <summary>Services <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17"/><path d="M10 3V17"/></svg></summary>
+            <ul class="menu__sub">
+              <li><a href="/services#whole-homes">Whole homes</a></li>
+              <li><a href="/services#kitchens-and-baths">Kitchens and baths</a></li>
+              <li><a href="/services#furnishing">Furnishing</a></li>
+            </ul>
+          </details>
+        <a class="menu__link" href="/studio">Studio</a>
+        <a class="menu__link" href="/materials">Materials</a>
+        <a class="menu__link" href="/contact">Contact</a>
       </nav>
       <div class="menu__foot">
-        <a class="button button--light" href="mailto:hello@casement.example">
+        <a class="button button--light" href="/contact">
           Start a project
           <svg class="button__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
         </a>
-        <p>Mission District, San Francisco</p>
+        <p>San Francisco and Marin</p>
       </div>
     </div>
   </dialog>
+  <!-- /partial:header -->
 
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
@@ -205,7 +305,7 @@
         <div class="hero__text">
           <h1 class="hero__title" id="hero-title"><span style="--n: 0">Rooms for </span><span style="--n: 1">San Francisco </span><span style="--n: 2">light</span></h1>
           <div class="hero__actions" style="--n: 4">
-            <a class="button" href="#contact">
+            <a class="button" href="/contact">
               Start a project
               <svg class="button__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
             </a>
@@ -220,14 +320,17 @@
 
     <section class="work on-dark" id="work" aria-labelledby="work-title">
       <div class="work__pin wrap">
-        <h2 class="title work__title" id="work-title">Recent homes</h2>
+        <div class="work__head">
+          <h2 class="title work__title" id="work-title">Recent homes</h2>
+          <a class="link" href="/work"><span>All homes</span></a>
+        </div>
         <ol class="work__list">
           <li class="project">
             <picture>
               <source type="image/avif" srcset="/assets/images/work/bernal-900.avif 900w, /assets/images/work/bernal-1600.avif 1600w, /assets/images/work/bernal-2400.avif 2400w" sizes="(min-width: 48rem) 94vw, 130vw">
               <img src="/assets/images/work/bernal-1600.webp" srcset="/assets/images/work/bernal-900.webp 900w, /assets/images/work/bernal-1600.webp 1600w, /assets/images/work/bernal-2400.webp 2400w" sizes="(min-width: 48rem) 94vw, 130vw" width="2400" height="1601" alt="Four tan leather lounge chairs around a low walnut table, with a wood stove burning by the window" loading="lazy" decoding="async">
             </picture>
-            <h3 class="project__name">Bernal Heights</h3>
+            <h3 class="project__name"><a href="/work/bernal-heights">Bernal Heights</a></h3>
             <p class="project__type">Hillside house</p>
           </li>
           <li class="project">
@@ -235,7 +338,7 @@
               <source type="image/avif" srcset="/assets/images/work/twinpeaks-900.avif 900w, /assets/images/work/twinpeaks-1600.avif 1600w, /assets/images/work/twinpeaks-2400.avif 2400w" sizes="(min-width: 48rem) 94vw, 130vw">
               <img src="/assets/images/work/twinpeaks-1600.webp" srcset="/assets/images/work/twinpeaks-900.webp 900w, /assets/images/work/twinpeaks-1600.webp 1600w, /assets/images/work/twinpeaks-2400.webp 2400w" sizes="(min-width: 48rem) 94vw, 130vw" width="2400" height="1474" alt="A long oak kitchen island under a concrete ceiling, open to a green hillside" loading="lazy" decoding="async">
             </picture>
-            <h3 class="project__name">Twin Peaks</h3>
+            <h3 class="project__name"><a href="/work/twin-peaks">Twin Peaks</a></h3>
             <p class="project__type">New build</p>
           </li>
           <li class="project">
@@ -243,7 +346,7 @@
               <source type="image/avif" srcset="/assets/images/work/stfrancis-900.avif 900w, /assets/images/work/stfrancis-1600.avif 1600w, /assets/images/work/stfrancis-2400.avif 2400w" sizes="(min-width: 48rem) 94vw, 130vw">
               <img src="/assets/images/work/stfrancis-1600.webp" srcset="/assets/images/work/stfrancis-900.webp 900w, /assets/images/work/stfrancis-1600.webp 1600w, /assets/images/work/stfrancis-2400.webp 2400w" sizes="(min-width: 48rem) 94vw, 130vw" width="2400" height="1601" alt="An oak dining table under a brass ring chandelier, in front of six black-framed windows" loading="lazy" decoding="async">
             </picture>
-            <h3 class="project__name">St. Francis Wood</h3>
+            <h3 class="project__name"><a href="/work/st-francis-wood">St. Francis Wood</a></h3>
             <p class="project__type">Family house</p>
           </li>
         </ol>
@@ -251,25 +354,18 @@
     </section>
 
     <section class="rooms" id="rooms" aria-labelledby="rooms-title">
-      <div class="wrap">
-        <div class="grid rooms__head">
-          <h2 class="title" id="rooms-title">One flat in Cole Valley</h2>
-          <p class="rooms__hint">Pick a room</p>
-        </div>
-        <div class="grid">
-          <div class="plan" data-room="living">
-            <svg class="plan__drawing" viewBox="26 26 508 723" aria-hidden="true">
-              <g class="plan__floors">
+      <div class="rooms__side">
+        <h2 class="title" id="rooms-title">Take a look around</h2>
+        <div class="plan">
+          <svg class="plan__drawing" viewBox="26 26 508 723" aria-hidden="true">
+            <g class="plan__floors">
                 <path class="plan__floor" data-floor="bedroom" d="M30 30H330V250H30Z"/>
                 <path class="plan__floor" data-floor="bath" d="M330 30H530V250H330Z"/>
                 <path class="plan__floor" data-floor="kitchen" d="M165 250H530V460H165Z"/>
                 <path class="plan__floor" data-floor="living" d="M30 460H530V690H400L360 745H200L160 690H30Z"/>
+                <path class="plan__floor" d="M30 250H165V460H30Z"/>
               </g>
-              <g class="plan__view" data-view="living" style="--eye: 50% 100%"><path d="M280 735 150 500H410Z"/><circle cx="280" cy="735" r="7"/></g>
-              <g class="plan__view" data-view="kitchen" style="--eye: 0% 50%"><path d="M180 365 400 262V452Z"/><circle cx="180" cy="365" r="7"/></g>
-              <g class="plan__view" data-view="bedroom" style="--eye: 0% 100%"><path d="M50 206 170 60 310 150Z"/><circle cx="50" cy="206" r="7"/></g>
-              <g class="plan__view" data-view="bath" style="--eye: 0% 100%"><path d="M348 190 380 50 510 120Z"/><circle cx="348" cy="190" r="7"/></g>
-              <g class="plan__things">
+            <g class="plan__things">
                 <path d="M60 54H196V186H60ZM60 88H196M68 64H122V82H68ZM134 64H188V82H134ZM282 52H316V180H282ZM282 94H316M282 138H316"/><circle cx="254" cy="70" r="13"/><circle cx="254" cy="70" r="7"/>
                 <path d="M344 44H428V124H344ZM428 124V84M480 60H516V222H480ZM488 80H508V114H488ZM488 166H508V200H488Z"/><circle cx="386" cy="84" r="11"/>
                 <path d="M482 264H516V446H482M482 264V446M482 318H516M482 390H516M290 326H432V384H290ZM384 338H420V372H384Z"/><circle cx="493" cy="340" r="7"/><circle cx="507" cy="340" r="5"/><circle cx="493" cy="366" r="5"/><circle cx="507" cy="366" r="7"/>
@@ -278,103 +374,98 @@
                 <path d="M44 270H150M44 290H150M44 310H150M44 330H150M44 350H150M44 370H150M97 380V262M91 270 97 262 103 270"/>
                 <path d="M60 254A50 50 0 0 1 110 304V254M169 380A52 52 0 0 1 221 432H169M60 456A60 60 0 0 1 120 396V456M326 170A46 46 0 0 0 280 216H326"/>
               </g>
-              <g class="plan__walls">
+            <g class="plan__walls">
                 <path d="M200 745 160 690H30V26M26 30H534M530 26V690H400L360 745H196"/>
                 <path d="M30 250H60M110 250H530M330 30V170M330 216V250M165 250V380M165 432V460M30 460H60M120 460H260M440 460H530"/>
               </g>
-              <path class="plan__windows" d="M90 30H250M390 30H470M530 300V420M168 701 194 737M214 745H346M366 737 392 701"/>
-            </svg>
-            <nav class="plan__rooms" aria-label="Rooms in the flat">
-              <a class="plan__room" href="#living">Living room</a>
-              <a class="plan__room" href="#kitchen">Kitchen</a>
-              <a class="plan__room" href="#bedroom">Bedroom</a>
-              <a class="plan__room" href="#bath">Bath</a>
-            </nav>
-          </div>
-          <div class="rooms__views">
-          <div class="view" id="living">
-            <div class="view__photo">
-              <picture>
-                <source type="image/avif" srcset="/assets/images/rooms/living-640.avif 640w, /assets/images/rooms/living-1200.avif 1200w, /assets/images/rooms/living-1800.avif 1800w" sizes="(min-width: 48rem) 56vw, 94vw">
-                <img src="/assets/images/rooms/living-1200.webp" srcset="/assets/images/rooms/living-640.webp 640w, /assets/images/rooms/living-1200.webp 1200w, /assets/images/rooms/living-1800.webp 1800w" sizes="(min-width: 48rem) 56vw, 94vw" width="1710" height="1200" alt="Cream boucl&eacute; chairs and a white sofa around an ash table, with sun across the floor" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <ul class="view__materials">
-              <li><img src="/assets/images/swatches/boucle.webp" width="192" height="192" alt="" loading="lazy"> Boucl&eacute;</li>
-              <li><img src="/assets/images/swatches/ash.webp" width="192" height="192" alt="" loading="lazy"> Stained ash</li>
-            </ul>
-          </div>
-          <div class="view" id="kitchen">
-            <div class="view__photo">
-              <picture>
-                <source type="image/avif" srcset="/assets/images/rooms/kitchen-640.avif 640w, /assets/images/rooms/kitchen-1200.avif 1200w, /assets/images/rooms/kitchen-1800.avif 1800w" sizes="(min-width: 48rem) 56vw, 94vw">
-                <img src="/assets/images/rooms/kitchen-1200.webp" srcset="/assets/images/rooms/kitchen-640.webp 640w, /assets/images/rooms/kitchen-1200.webp 1200w, /assets/images/rooms/kitchen-1800.webp 1800w" sizes="(min-width: 48rem) 56vw, 94vw" width="1224" height="1176" alt="A galley kitchen with pale oak cabinets and dark stone counters" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <ul class="view__materials">
-              <li><img src="/assets/images/swatches/white-oak.webp" width="192" height="192" alt="" loading="lazy"> White oak</li>
-              <li><img src="/assets/images/swatches/glazed-tile.webp" width="192" height="192" alt="" loading="lazy"> Glazed tile</li>
-            </ul>
-          </div>
-          <div class="view" id="bedroom">
-            <div class="view__photo">
-              <picture>
-                <source type="image/avif" srcset="/assets/images/rooms/bedroom-640.avif 640w, /assets/images/rooms/bedroom-1200.avif 1200w, /assets/images/rooms/bedroom-1800.avif 1800w" sizes="(min-width: 48rem) 56vw, 94vw">
-                <img src="/assets/images/rooms/bedroom-1200.webp" srcset="/assets/images/rooms/bedroom-640.webp 640w, /assets/images/rooms/bedroom-1200.webp 1200w, /assets/images/rooms/bedroom-1800.webp 1800w" sizes="(min-width: 48rem) 56vw, 94vw" width="1800" height="1200" alt="A low oak bed with striped linen beside a wood bench and a potted plant" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <ul class="view__materials">
-              <li><img src="/assets/images/swatches/ticking.webp" width="192" height="192" alt="" loading="lazy"> Striped linen</li>
-              <li><img src="/assets/images/swatches/oak.webp" width="192" height="192" alt="" loading="lazy"> Oak</li>
-            </ul>
-          </div>
-          <div class="view" id="bath">
-            <div class="view__photo">
-              <picture>
-                <source type="image/avif" srcset="/assets/images/rooms/bath-640.avif 640w, /assets/images/rooms/bath-1200.avif 1200w, /assets/images/rooms/bath-1800.avif 1800w" sizes="(min-width: 48rem) 56vw, 94vw">
-                <img src="/assets/images/rooms/bath-1200.webp" srcset="/assets/images/rooms/bath-640.webp 640w, /assets/images/rooms/bath-1200.webp 1200w, /assets/images/rooms/bath-1800.webp 1800w" sizes="(min-width: 48rem) 56vw, 94vw" width="1800" height="1200" alt="A travertine shower with a half wall, next to a long stone basin on walnut drawers" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <ul class="view__materials">
-              <li><img src="/assets/images/swatches/travertine.webp" width="192" height="192" alt="" loading="lazy"> Travertine</li>
-              <li><img src="/assets/images/swatches/walnut.webp" width="192" height="192" alt="" loading="lazy"> Walnut</li>
-            </ul>
-          </div>
+            <path class="plan__windows" d="M90 30H250M390 30H470M530 300V420M168 701 194 737M214 745H346M366 737 392 701"/>
+          </svg>
+          <div role="group" aria-label="Rooms in the flat">
+            <button class="plan__room plan__room--bedroom" type="button" data-room="bedroom" aria-pressed="true">Bedroom</button>
+            <button class="plan__room plan__room--bath" type="button" data-room="bath" aria-pressed="false">Bath</button>
+            <button class="plan__room plan__room--kitchen" type="button" data-room="kitchen" aria-pressed="false">Kitchen</button>
+            <button class="plan__room plan__room--living" type="button" data-room="living" aria-pressed="false">Living room</button>
           </div>
         </div>
+        <p><a class="link" href="/work/cole-valley"><span>See the Cole Valley flat</span></a></p>
+      </div>
+      <div class="rooms__photos">
+        <picture data-photo-of="bedroom" class="is-shown">
+          <source type="image/avif" srcset="/assets/images/rooms/bedroom-640.avif 640w, /assets/images/rooms/bedroom-1200.avif 1200w, /assets/images/rooms/bedroom-1800.avif 1800w" sizes="(min-width: 48rem) 59vw, 100vw">
+          <img src="/assets/images/rooms/bedroom-1200.webp" srcset="/assets/images/rooms/bedroom-640.webp 640w, /assets/images/rooms/bedroom-1200.webp 1200w, /assets/images/rooms/bedroom-1800.webp 1800w" sizes="(min-width: 48rem) 59vw, 100vw" width="1800" height="1200" alt="A low oak bed with striped linen beside a wood bench and a potted plant" loading="lazy" decoding="async">
+        </picture>
+        <picture data-photo-of="bath">
+          <source type="image/avif" srcset="/assets/images/rooms/bath-640.avif 640w, /assets/images/rooms/bath-1200.avif 1200w, /assets/images/rooms/bath-1800.avif 1800w" sizes="(min-width: 48rem) 59vw, 100vw">
+          <img src="/assets/images/rooms/bath-1200.webp" srcset="/assets/images/rooms/bath-640.webp 640w, /assets/images/rooms/bath-1200.webp 1200w, /assets/images/rooms/bath-1800.webp 1800w" sizes="(min-width: 48rem) 59vw, 100vw" width="1800" height="1200" alt="A travertine shower with a half wall, next to a long stone basin on walnut drawers" loading="lazy" decoding="async">
+        </picture>
+        <picture data-photo-of="kitchen">
+          <source type="image/avif" srcset="/assets/images/rooms/kitchen-640.avif 640w, /assets/images/rooms/kitchen-1200.avif 1200w, /assets/images/rooms/kitchen-1800.avif 1800w" sizes="(min-width: 48rem) 59vw, 100vw">
+          <img src="/assets/images/rooms/kitchen-1200.webp" srcset="/assets/images/rooms/kitchen-640.webp 640w, /assets/images/rooms/kitchen-1200.webp 1200w, /assets/images/rooms/kitchen-1800.webp 1800w" sizes="(min-width: 48rem) 59vw, 100vw" width="1800" height="1729" alt="A galley kitchen with pale oak cabinets and dark stone counters" loading="lazy" decoding="async">
+        </picture>
+        <picture data-photo-of="living">
+          <source type="image/avif" srcset="/assets/images/rooms/living-640.avif 640w, /assets/images/rooms/living-1200.avif 1200w, /assets/images/rooms/living-1800.avif 1800w" sizes="(min-width: 48rem) 59vw, 100vw">
+          <img src="/assets/images/rooms/living-1200.webp" srcset="/assets/images/rooms/living-640.webp 640w, /assets/images/rooms/living-1200.webp 1200w, /assets/images/rooms/living-1800.webp 1800w" sizes="(min-width: 48rem) 59vw, 100vw" width="1800" height="1263" alt="Cream boucl&eacute; chairs and a white sofa around an ash table, with sun across the floor" loading="lazy" decoding="async">
+        </picture>
       </div>
     </section>
   </main>
 
-  <footer class="footer on-dark" id="contact">
+  <!-- partial:footer -->
+  <footer class="footer on-dark">
     <div class="wrap">
-      <div class="grid">
+      <div class="grid footer__lead">
         <h2 class="footer__title">Tell us about your place</h2>
         <div class="footer__act">
-          <a class="button" href="mailto:hello@casement.example">
+          <a class="button" href="/contact">
             Start a project
             <svg class="button__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
           </a>
         </div>
       </div>
-      <div class="grid footer__cols">
-        <address><a class="link" href="mailto:hello@casement.example"><span>hello@casement.example</span></a></address>
-        <p>Mission District<br>San Francisco</p>
-        <p>Visits by appointment</p>
+      <div class="footer__cols">
+        <div>
+          <address><a class="link" href="mailto:hello@larkinhale.example"><span>hello@larkinhale.example</span></a></address>
+          <p>Mission District, San Francisco<br>Visits by appointment</p>
+        </div>
         <nav aria-label="Footer">
           <ul class="footer__nav">
-            <li><a class="link link--quiet" href="#work"><span>Work</span></a></li>
-            <li><a class="link link--quiet" href="#rooms"><span>Rooms</span></a></li>
-            <li><a class="link link--quiet" href="#main"><span>Top</span></a></li>
+            <li>
+              <a class="link footer__head" href="/work"><span>Work</span></a>
+              <ul>
+                <li><a class="link link--quiet" href="/work/mill-valley"><span>Mill Valley</span></a></li>
+                <li><a class="link link--quiet" href="/work/bernal-heights"><span>Bernal Heights</span></a></li>
+                <li><a class="link link--quiet" href="/work/twin-peaks"><span>Twin Peaks</span></a></li>
+                <li><a class="link link--quiet" href="/work/st-francis-wood"><span>St. Francis Wood</span></a></li>
+                <li><a class="link link--quiet" href="/work/cole-valley"><span>Cole Valley</span></a></li>
+                <li><a class="link link--quiet" href="/work/point-reyes"><span>Point Reyes</span></a></li>
+              </ul>
+            </li>
+            <li>
+              <a class="link footer__head" href="/services"><span>Services</span></a>
+              <ul>
+                <li><a class="link link--quiet" href="/services#whole-homes"><span>Whole homes</span></a></li>
+                <li><a class="link link--quiet" href="/services#kitchens-and-baths"><span>Kitchens and baths</span></a></li>
+                <li><a class="link link--quiet" href="/services#furnishing"><span>Furnishing</span></a></li>
+              </ul>
+            </li>
+            <li>
+              <a class="link footer__head" href="/studio"><span>Studio</span></a>
+              <ul>
+                <li><a class="link link--quiet" href="/materials"><span>Materials</span></a></li>
+                <li><a class="link link--quiet" href="/contact"><span>Contact</span></a></li>
+                <li><a class="link link--quiet" href="/privacy"><span>Privacy</span></a></li>
+                <li><a class="link link--quiet" href="/credits"><span>Photo credits</span></a></li>
+              </ul>
+            </li>
           </ul>
         </nav>
       </div>
     </div>
-    <div class="wrap footer__mark" aria-hidden="true"><span style="--n: 0">C</span><span style="--n: 1">a</span><span style="--n: 2">s</span><span style="--n: 3">e</span><span style="--n: 4">m</span><span style="--n: 5">e</span><span style="--n: 6">n</span><span style="--n: 7">t</span></div>
+    <div class="wrap footer__mark" aria-hidden="true"><span style="--n: 0">L</span><span style="--n: 1">a</span><span style="--n: 2">r</span><span style="--n: 3">k</span><span style="--n: 4">i</span><span style="--n: 5">n</span><span class="footer__space"></span><span style="--n: 7">H</span><span style="--n: 8">a</span><span style="--n: 9">l</span><span style="--n: 10">e</span></div>
     <div class="wrap footer__legal">
-      <p>Casement is a made-up studio. This is a sample site.</p>
-      <a class="link link--quiet" href="/credits"><span>Photo credits</span></a>
+      <p>Larkin Hale is a made-up studio. This is a sample site.</p>
     </div>
   </footer>
+  <!-- /partial:footer -->
 </body>
 </html>

@@ -7,6 +7,13 @@
   padding-block: var(--section);
 }
 
+.work__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
 .work__list {
   display: grid;
   gap: var(--s7) var(--gap);
@@ -35,12 +42,15 @@
   }
 }
 
-/* With scripts and motion on: three panes in a bay window. */
-.work.is-bay {
-  height: 420svh;
+/*
+  With scripts and motion on, the first home opens like a brochure: three panes
+  that swing flat. Each later photograph slides in over the one before.
+*/
+.work.is-live {
+  height: 400svh;
 }
 
-.is-bay .work__pin {
+.is-live .work__pin {
   position: sticky;
   top: 0;
   display: grid;
@@ -51,49 +61,25 @@
   padding-block: calc(var(--header) + 0.5rem) clamp(1.25rem, 3svh, 2.25rem);
 }
 
-.is-bay .work__title {
+.is-live .work__title {
   font-size: var(--name);
 }
 
 .bay {
   position: relative;
+  display: block;
   perspective: 1500px;
   perspective-origin: 50% 46%;
 }
 
-.bay__pane,
-.bay__prism,
-.bay__face {
+.bay__pane {
   position: absolute;
   top: 0;
   height: 100%;
-}
-
-.bay__pane,
-.bay__prism {
-  transform-style: preserve-3d;
-}
-
-.bay__prism {
-  inset: 0;
-}
-
-.bay__face {
-  inset: 0;
   overflow: hidden;
-  background: #101814;
-  backface-visibility: hidden;
 }
 
-.bay__face img {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-}
-
-.bay__face::after {
+.bay__pane::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -101,28 +87,52 @@
   opacity: var(--shade, 0);
 }
 
-.is-bay .work__list {
+.bay__pane img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.bay__sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.bay__sheet picture {
+  display: block;
+  height: 100%;
+}
+
+.bay__sheet img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.is-live .work__list {
   grid-template-columns: repeat(3, 1fr);
   margin-top: 0;
 }
 
-.is-bay .project picture {
+.is-live .project picture {
   display: none;
 }
 
-.project__jump {
+.project__name a {
   display: block;
-  width: 100%;
-  text-align: left;
 }
 
-.is-bay .project {
+.is-live .project {
   position: relative;
   padding-top: var(--s3);
   border-top: 1px solid var(--line-dark);
 }
 
-.is-bay .project::before {
+.is-live .project::before {
   content: "";
   position: absolute;
   inset: -1px 0 auto;
@@ -132,32 +142,32 @@
   transform-origin: left;
 }
 
-.is-bay .project__name {
+.is-live .project__name {
   margin: 0;
 }
 
-.is-bay .project__jump {
+.is-live .project__name a {
   min-height: 2.75rem;
   color: var(--sage);
   transition: color var(--fast) linear;
 }
 
-.is-bay .is-current .project__jump,
-.is-bay .project__jump:hover {
+.is-live .is-current a,
+.is-live .project__name a:hover {
   color: var(--fog);
 }
 
-.is-bay .project__type {
+.is-live .project__type {
   margin: 0;
 }
 
 @media (max-width: 47.99rem) {
-  .is-bay .work__list {
+  .is-live .work__list {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
-  .is-bay .project {
+  .is-live .project {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -165,11 +175,11 @@
     padding-block: 0.25rem;
   }
 
-  .is-bay .project__name {
+  .is-live .project__name {
     font-size: 1.375rem;
   }
 
-  .is-bay .project__type {
+  .is-live .project__type {
     flex: none;
     font-size: var(--text-small);
   }

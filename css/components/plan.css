@@ -1,0 +1,78 @@
+/* The floor plan. Rooms over it are buttons on the homepage and checkboxes on the contact page. */
+.plan {
+  position: relative;
+  aspect-ratio: 508 / 723;
+}
+
+.plan__drawing {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.plan__walls {
+  stroke-width: 8;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+.plan__windows {
+  stroke: var(--fog);
+  stroke-width: 4;
+  stroke-linecap: butt;
+}
+
+.plan__floor {
+  fill: transparent;
+  stroke: none;
+  transition: fill 420ms var(--ease);
+}
+
+.plan__things {
+  opacity: 0.55;
+}
+
+/* Percentages are of the 508 x 723 drawing. */
+.plan__room {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 0 0.55rem 0.8rem;
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.plan__room--bedroom {
+  inset: 0.6% 40.2% 69% 0.8%;
+}
+
+.plan__room--bath {
+  inset: 0.6% 0.8% 69% 59.8%;
+}
+
+.plan__room--kitchen {
+  inset: 31% 0.8% 40% 27.4%;
+  align-items: flex-start;
+  padding-top: 0.6rem;
+}
+
+.plan__room--living {
+  inset: 60% 0.8% 8.2% 0.8%;
+}
+
+@media (max-width: 47.99rem) {
+  .plan__room {
+    padding: 0 0 0.35rem 0.6rem;
+    font-size: 0.875rem;
+  }
+
+  .plan__room--kitchen {
+    padding-top: 0.4rem;
+  }
+}

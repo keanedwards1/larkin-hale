@@ -1,105 +1,85 @@
 import { approach, clamp, easeInOut, frameLoop, prefersReducedMotion } from './motion.js';
+import { copyPicture, loadWhenNear } from './pictures.js';
 
 const FOLD = 54; // degrees the side panes stand open at the start
-const STAGGER = 0.16; // how far each pane lags the one before it
-const UNFOLD = 1;
-const HOLD = 0.6;
-const TURN = 1;
+const UNFOLD = 1; // these three are lengths of scroll, in the same unit
+const HOLD = 0.55;
+const SWEEP = 1;
+const DRIFT = 22; // how far, in percent, each photograph travels as it is uncovered
 
 /**
- * Three panes, each a three-sided prism with one project per side.
- * Scrolling opens the bay flat, then turns the prisms to the next project.
+ * Scrolling opens the first home like a brochure. Each later photograph
+ * then slides in over the one before.
  * Without scripts, or with reduced motion, the section stays a plain grid.
  */
 export function initWork() {
   const section = document.querySelector('.work');
-  if (!section || prefersReducedMotion() || !CSS.supports('transform-style', 'preserve-3d')) return;
+  if (!section || prefersReducedMotion()) return;
 
   const pin = section.querySelector('.work__pin');
   const list = section.querySelector('.work__list');
   const projects = [...list.querySelectorAll('.project')];
-  const photos = projects.map((project) => project.querySelector('picture'));
-  const length = UNFOLD + HOLD + (TURN + HOLD) * (projects.length - 1);
-  const restAt = (index) => UNFOLD + HOLD / 2 + index * (TURN + HOLD);
+  const links = projects.map((project) => project.querySelector('.project__name a'));
+  const length = UNFOLD + HOLD + (SWEEP + HOLD) * (projects.length - 1);
+  const sweepStart = (index) => UNFOLD + HOLD + (index - 1) * (SWEEP + HOLD);
+  const restAt = (index) => (index ? sweepStart(index) + SWEEP + HOLD / 2 : UNFOLD + HOLD / 2);
 
-  section.classList.add('is-bay');
-  const { bay, panes } = buildBay(photos);
+  section.classList.add('is-live');
+  const { bay, panes, sheets } = buildBay(projects);
   list.before(bay);
-  projects.forEach((project, index) => addJump(project, () => jumpTo(index)));
 
   let shown = 0;
   let current = -1;
-  let paneWidth = 0;
 
   const range = () => section.offsetHeight - pin.offsetHeight;
   const target = () => clamp(-section.getBoundingClientRect().top / range()) * length;
 
-  function jumpTo(index) {
-    const top = section.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + (restAt(index) / length) * range(), behavior: 'smooth' });
-  }
-
   function measure() {
-    paneWidth = Math.floor(bay.clientWidth / 3);
-    const offset = (bay.clientWidth - paneWidth * 3) / 2;
-    const depth = paneWidth / (2 * Math.sqrt(3));
-    panes.forEach(({ element, faces }, column) => {
-      element.style.width = `${paneWidth}px`;
-      element.style.left = `${offset + paneWidth * column}px`;
-      faces.forEach((face, side) => {
-        face.style.transform = `rotateY(${side * 120}deg) translateZ(${depth}px)`;
-        const image = face.querySelector('img');
-        image.style.width = `${paneWidth * 3}px`;
-        image.style.left = `${-paneWidth * column}px`;
-      });
+    const width = bay.clientWidth / 3;
+    panes.forEach((pane, column) => {
+      // Whole pixels, so no hairline shows between the panes.
+      const left = Math.round(width * column);
+      pane.style.left = `${left}px`;
+      pane.style.width = `${Math.round(width * (column + 1)) - left}px`;
+      const image = pane.querySelector('img');
+      image.style.width = `${bay.clientWidth}px`;
+      image.style.left = `${-left}px`;
     });
     paint();
   }
 
   function paint() {
     const open = easeInOut(clamp(shown / UNFOLD));
-    const angle = (1 - open) * FOLD;
-    const depth = paneWidth / (2 * Math.sqrt(3));
-    bay.style.transform = `scale(${0.74 + 0.26 * open})`;
-
-    panes.forEach(({ element, prism, faces }, column) => {
-      const lean = (1 - column) * angle;
-      const turned = turnsAt(shown, column);
-      element.style.transform = `rotateY(${lean}deg)`;
-      prism.style.transform = `translateZ(${-depth}px) rotateY(${-turned * 120}deg)`;
-      faces.forEach((face, side) => {
-        face.style.visibility = side && open < 1 ? 'hidden' : 'visible'; // the bay opens as three flat panes
-        const facing = Math.cos(((side - turned) * 120 * Math.PI) / 180);
-        face.style.setProperty('--shade', clamp(0.62 * (1 - facing) + (Math.abs(lean) / FOLD) * 0.28).toFixed(3));
-      });
+    bay.style.transform = open < 1 ? `scale(${0.74 + 0.26 * open})` : 'none';
+    panes.forEach((pane, column) => {
+      const lean = (1 - column) * (1 - open) * FOLD;
+      pane.style.transform = lean ? `rotateY(${lean}deg)` : 'none';
+      pane.style.setProperty('--shade', ((Math.abs(lean) / FOLD) * 0.28).toFixed(3));
     });
 
-    setCurrent(Math.round(turnsAt(shown, 1)));
+    let now = 0;
+    sheets.forEach((sheet, position) => {
+      const index = position + 1;
+      const part = easeInOut(clamp((shown - sweepStart(index)) / SWEEP));
+      sheet.style.visibility = part ? 'visible' : 'hidden';
+      sheet.style.clipPath = `inset(0 0 0 ${((1 - part) * 100).toFixed(3)}%)`;
+      sheet.firstChild.style.transform = part < 1 ? `translateX(${((1 - part) * DRIFT).toFixed(3)}%)` : 'none';
+      if (part > 0.5) now = index;
+    });
+
+    setCurrent(now);
     projects.forEach((project, index) => {
-      const begins = index ? UNFOLD + HOLD + (index - 1) * (TURN + HOLD) + TURN / 2 : 0;
-      const ends = index === projects.length - 1 ? length : UNFOLD + HOLD + index * (TURN + HOLD) + TURN / 2;
+      const begins = index ? sweepStart(index) + SWEEP / 3 : 0;
+      const ends = index === projects.length - 1 ? length : sweepStart(index + 1) + SWEEP / 3;
       project.style.setProperty('--on', clamp((shown - begins) / (ends - begins)).toFixed(4));
     });
-  }
-
-  /** How many thirds of a turn a pane has made at this point in the scroll. */
-  function turnsAt(position, column) {
-    let turns = 0;
-    for (let index = 0; index < projects.length - 1; index += 1) {
-      const begins = UNFOLD + HOLD + index * (TURN + HOLD) + column * STAGGER;
-      turns += easeInOut(clamp((position - begins) / (TURN - 2 * STAGGER)));
-    }
-    return turns;
   }
 
   function setCurrent(index) {
     if (index === current) return;
     current = index;
-    bay.setAttribute('aria-label', photos[index].querySelector('img').alt);
-    projects.forEach((project, i) => {
-      project.classList.toggle('is-current', i === index);
-      project.querySelector('button').setAttribute('aria-current', String(i === index));
-    });
+    bay.href = links[index].href;
+    projects.forEach((project, i) => project.classList.toggle('is-current', i === index));
   }
 
   const start = frameLoop((elapsed) => {
@@ -111,56 +91,45 @@ export function initWork() {
     return moving;
   });
 
+  // Tabbing to a home's name brings that home up.
+  links.forEach((link, index) =>
+    link.addEventListener('focus', () => {
+      if (!link.matches(':focus-visible')) return;
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top + (restAt(index) / length) * range(), behavior: 'smooth' });
+    }),
+  );
+
   new ResizeObserver(measure).observe(bay);
   loadWhenNear(section, bay);
   window.addEventListener('scroll', start, { passive: true });
   start();
 }
 
-function buildBay(photos) {
-  const bay = element('div', 'bay');
-  bay.setAttribute('role', 'img');
+/** The picture is one large link to the current home. The names below are the real links. */
+function buildBay(projects) {
+  const bay = element('a', 'bay');
+  bay.tabIndex = -1;
+  bay.setAttribute('aria-hidden', 'true');
+
+  const photos = projects.map((project) => project.querySelector('picture'));
   const panes = [0, 1, 2].map(() => {
     const pane = element('div', 'bay__pane');
-    const prism = element('div', 'bay__prism');
-    const faces = photos.map((photo) => {
-      const face = element('div', 'bay__face');
-      const copy = photo.cloneNode(true);
-      copy.querySelector('img').alt = '';
-      face.append(copy);
-      return face;
-    });
-    prism.append(...faces);
-    pane.append(prism);
-    bay.append(pane);
-    return { element: pane, prism, faces };
+    pane.append(copyPicture(photos[0]));
+    return pane;
   });
   // The outer panes swing on the edges they share with the middle one.
-  panes[0].element.style.transformOrigin = '100% 50%';
-  panes[2].element.style.transformOrigin = '0% 50%';
-  return { bay, panes };
-}
+  panes[0].style.transformOrigin = '100% 50%';
+  panes[2].style.transformOrigin = '0% 50%';
 
-/** Lazy loading cannot see faces that are turned away, so fetch them together. */
-function loadWhenNear(section, bay) {
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      for (const image of bay.querySelectorAll('img')) image.loading = 'eager';
-      observer.disconnect();
-    },
-    { rootMargin: '100%' },
-  );
-  observer.observe(section);
-}
+  const sheets = photos.slice(1).map((picture) => {
+    const sheet = element('div', 'bay__sheet');
+    sheet.append(copyPicture(picture));
+    return sheet;
+  });
 
-function addJump(project, onClick) {
-  const name = project.querySelector('.project__name');
-  const button = element('button', 'project__jump');
-  button.type = 'button';
-  button.textContent = name.textContent;
-  button.addEventListener('click', onClick);
-  name.replaceChildren(button);
+  bay.append(...panes, ...sheets);
+  return { bay, panes, sheets };
 }
 
 function element(tag, className) {

@@ -1,252 +1,144 @@
+/* One plan and one photograph. Choosing a room on the plan shows it. */
 .rooms {
-  padding-block: calc(var(--header) + 1.5rem) var(--section);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  height: 100svh;
+  min-height: 36rem;
 }
 
-.rooms__head {
-  align-items: end;
-  row-gap: var(--s2);
-  margin-bottom: clamp(1.75rem, 4.4svh, 3rem);
+.rooms__side {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--s5);
+  padding: calc(var(--header) + 1.5rem) var(--gutter) var(--s5);
 }
 
-.rooms__head .title {
-  grid-column: 1 / span 9;
-}
-
-.rooms__hint {
-  grid-column: 10 / -1;
-  justify-self: end;
-  color: var(--ink-soft);
-}
-
-.plan {
-  position: relative;
-  grid-column: 1 / span 5;
-  width: min(100%, 48svh);
-  min-width: 17rem;
-  aspect-ratio: 508 / 723;
-}
-
-.plan__drawing {
-  width: 100%;
+.rooms .plan {
+  justify-self: center;
+  align-self: center;
   height: 100%;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+  max-width: 100%;
+  max-height: 44rem;
 }
 
-.plan__walls {
-  stroke-width: 8;
-  stroke-linecap: butt;
-  stroke-linejoin: miter;
+.rooms .plan__drawing {
+  display: block;
 }
 
-.plan__windows {
-  stroke: var(--fog);
-  stroke-width: 4;
-  stroke-linecap: butt;
+.rooms .plan__room {
+  cursor: pointer;
 }
 
-.plan__floor {
-  fill: transparent;
-  stroke: none;
-  transition: fill 420ms var(--ease);
-}
-
-.plan__things {
-  opacity: 0.55;
-}
-
-/* Where the photograph was taken from. */
-.plan__view {
-  fill: var(--orange);
-  stroke: none;
-  opacity: 0;
-  transform: scale(0.4);
-  transform-box: fill-box;
-  transform-origin: var(--eye);
-  transition:
-    opacity var(--fast) linear,
-    transform 620ms var(--ease);
-}
-
-.plan__view path {
-  fill-opacity: 0.22;
-}
-
-.plan[data-room="living"] [data-view="living"],
-.plan[data-room="kitchen"] [data-view="kitchen"],
-.plan[data-room="bedroom"] [data-view="bedroom"],
-.plan[data-room="bath"] [data-view="bath"] {
-  opacity: 1;
-  transform: none;
-}
-
-.plan[data-room="living"] [data-floor="living"],
-.plan[data-room="kitchen"] [data-floor="kitchen"],
-.plan[data-room="bedroom"] [data-floor="bedroom"],
-.plan[data-room="bath"] [data-floor="bath"],
-.plan:has([href="#living"]:hover) [data-floor="living"],
-.plan:has([href="#kitchen"]:hover) [data-floor="kitchen"],
-.plan:has([href="#bedroom"]:hover) [data-floor="bedroom"],
-.plan:has([href="#bath"]:hover) [data-floor="bath"] {
-  fill: #cfd8d1;
-}
-
-/* Each link covers its room. Percentages are of the 508 x 723 drawing. */
-.plan__room {
-  position: absolute;
-  display: flex;
-  align-items: flex-end;
-  padding: 0 0 0.55rem 0.8rem;
-  font-size: var(--text-small);
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.plan__room:focus-visible {
+.rooms .plan__room:focus-visible {
   outline-offset: -8px;
 }
 
-.plan__room[href="#bedroom"] {
-  inset: 0.6% 40.2% 69% 0.8%;
+.rooms .plan:has([data-room="bedroom"]:is([aria-pressed="true"], :hover)) [data-floor="bedroom"],
+.rooms .plan:has([data-room="bath"]:is([aria-pressed="true"], :hover)) [data-floor="bath"],
+.rooms .plan:has([data-room="kitchen"]:is([aria-pressed="true"], :hover)) [data-floor="kitchen"],
+.rooms .plan:has([data-room="living"]:is([aria-pressed="true"], :hover)) [data-floor="living"] {
+  fill: var(--sage);
 }
 
-.plan__room[href="#bath"] {
-  inset: 0.6% 0.8% 69% 59.8%;
-}
-
-.plan__room[href="#kitchen"] {
-  inset: 31% 0.8% 40% 27.4%;
-  align-items: flex-start;
-  padding-top: 0.6rem;
-}
-
-.plan__room[href="#living"] {
-  inset: 60% 0.8% 8.2% 0.8%;
-}
-
-.rooms__views {
-  grid-column: 6 / -1;
-  display: grid;
-  gap: var(--s6);
-}
-
-.view__photo {
+.rooms__photos {
   position: relative;
   overflow: hidden;
   background: var(--fog-deep);
 }
 
-.view__photo img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.view__materials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s3) var(--s5);
-  margin-top: var(--s3);
-}
-
-.view__materials li {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-}
-
-.view__materials img {
-  width: 4rem;
-  height: 4rem;
-}
-
-/* Without scripts the plan stays beside the photographs and links to each one. */
-@media (min-width: 48rem) {
-  .rooms:not(.is-live) .plan {
-    position: sticky;
-    top: calc(var(--header) + 1.5rem);
-    align-self: start;
-  }
-}
-
-/* With scripts on, the four views share one place. */
-.rooms.is-live .rooms__views {
-  gap: 0;
-  grid-template-rows: minmax(0, 1fr);
-}
-
-.is-live .view {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-}
-
-.is-live .view[hidden] {
-  display: none;
-}
-
-.is-live .view__photo {
-  overflow: visible;
-  background: none;
-}
-
-.is-live .view__photo picture {
+.rooms__photos img {
   position: absolute;
   inset: 0;
-}
-
-.is-live .view__photo img {
   width: 100%;
   height: 100%;
-  aspect-ratio: auto;
-}
-
-.is-live .view.is-leaving .view__materials {
+  object-fit: cover;
+  opacity: 0;
   visibility: hidden;
+  transform: scale(1.04);
+  transition: opacity 700ms var(--ease), transform 1400ms var(--ease), visibility 0s 700ms;
 }
 
-.is-live .view.is-arriving {
-  z-index: 2;
+.rooms__photos .is-shown img {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
 }
 
-@media (min-width: 48rem) {
-  .is-live .rooms__views {
-    min-height: 26rem;
+/* Without scripts, all four photographs show at once. */
+@media (scripting: none) {
+  .rooms__photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rooms__photos img {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .rooms .plan__room {
+    pointer-events: none;
   }
 }
 
-@media (max-width: 47.99rem) {
-  .rooms__head .title,
-  .rooms__hint,
-  .plan,
-  .rooms__views {
-    grid-column: 1 / -1;
-    justify-self: start;
+@media (prefers-reduced-motion: reduce) {
+  .rooms__photos img {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 47.99rem) and (min-height: 30.01rem) {
+  .rooms {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
   }
 
-  .plan {
-    width: min(100%, 22rem);
+  .rooms__photos {
+    order: -1;
+    height: 38svh;
   }
 
-  .rooms__views {
-    width: 100%;
-    margin-top: var(--s5);
+  .rooms__side {
+    grid-template-rows: auto auto auto;
+    padding-block: var(--s4) var(--s5);
   }
 
-  .is-live .view__photo {
-    aspect-ratio: 5 / 4;
+  .rooms .title {
+    font-size: var(--name);
   }
 
-  .plan__room {
-    padding-left: 0.6rem;
-    font-size: 0.875rem;
+  .rooms .plan {
+    width: min(100%, 40svh * 508 / 723);
+    height: auto;
+  }
+}
+
+/* A phone held sideways. */
+@media (max-height: 30rem) {
+  .rooms {
+    min-height: 0;
   }
 
-  .view__materials img {
-    width: 3.25rem;
-    height: 3.25rem;
+  .rooms__side {
+    gap: var(--s2);
+    padding-block: var(--s3);
+  }
+
+  .rooms .title {
+    font-size: 1.5rem;
+  }
+
+  .rooms .plan__room {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .rooms__side .link {
+    display: none;
   }
 }
