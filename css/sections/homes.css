@@ -26,7 +26,7 @@
 }
 
 /* Cards in a row share one height, so the names line up. */
-.card .drawn {
+.card .photo {
   height: clamp(16rem, 38vw, 38rem);
 }
 
@@ -49,7 +49,7 @@
     grid-column: 1 / -1;
   }
 
-  .card .drawn {
+  .card .photo {
     height: auto;
     aspect-ratio: 4 / 3;
   }

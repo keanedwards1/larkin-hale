@@ -19,7 +19,7 @@
   margin-top: clamp(4rem, 9vw, 9rem);
 }
 
-.service .drawn {
+.service .photo {
   height: min(50vw, 78svh);
 }
 
@@ -28,7 +28,7 @@
   grid-template-columns: 5fr 7fr;
 }
 
-.service:nth-of-type(2) .drawn {
+.service:nth-of-type(2) .photo {
   order: 2;
 }
 
@@ -169,12 +169,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .service .drawn {
+  .service .photo {
     height: auto;
     aspect-ratio: 4 / 3;
   }
 
-  .service:nth-of-type(2) .drawn {
+  .service:nth-of-type(2) .photo {
     order: 0;
   }
 

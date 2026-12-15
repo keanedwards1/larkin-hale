@@ -1,0 +1,23 @@
+/* A photograph that fills its frame. In a link, it comes a little closer on hover. */
+.photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--fog-deep);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a .photo img {
+    transition: transform 900ms var(--ease);
+  }
+
+  a:hover .photo img {
+    transform: scale(1.03);
+  }
+}

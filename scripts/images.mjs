@@ -10,15 +10,13 @@
   Crops are fractions of the original: [x, y, width, height].
 */
 import { existsSync, mkdirSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'images');
 const FORCE = process.argv.includes('--force');
 const FULL = [0, 0, 1, 1];
-const PAPER = [237, 240, 238]; // --fog
-const INK = [23, 33, 28]; // --ink
 
 const PHOTOS = {
   hero: 'photo-1774199496664-a9690967be5a',
@@ -52,28 +50,27 @@ const PHOTOS = {
 const LARGE = [900, 1600, 2400];
 const MEDIUM = [640, 1200, 1800];
 
-/* `drawn` also makes a line drawing from the same crop, so the two line up exactly. */
 const IMAGES = [
   { photo: 'hero', out: 'hero/hero', crop: FULL, widths: [1280, 1920, 2880] },
   { photo: 'hero', out: 'hero/hero-tall', crop: [0.32, 0, 0.54, 1], widths: [720, 1080, 1600] },
 
-  { photo: 'hero', out: 'work/millvalley', crop: FULL, widths: LARGE, drawn: true },
-  { photo: 'millvalleyKitchen', out: 'work/millvalley-kitchen', crop: FULL, widths: LARGE, drawn: true },
+  { photo: 'hero', out: 'work/millvalley', crop: FULL, widths: LARGE },
+  { photo: 'millvalleyKitchen', out: 'work/millvalley-kitchen', crop: FULL, widths: LARGE },
   { photo: 'millvalleyGarden', out: 'work/millvalley-garden', crop: FULL, widths: MEDIUM },
-  { photo: 'bernal', out: 'work/bernal', crop: FULL, widths: LARGE, drawn: true },
+  { photo: 'bernal', out: 'work/bernal', crop: FULL, widths: LARGE },
   { photo: 'bernal', out: 'work/bernal-chair', crop: [0.2, 0.28, 0.44, 0.72], widths: MEDIUM },
   { photo: 'bernalWindow', out: 'work/bernal-window', crop: FULL, widths: MEDIUM },
-  { photo: 'twinpeaks', out: 'work/twinpeaks', crop: FULL, widths: LARGE, drawn: true },
+  { photo: 'twinpeaks', out: 'work/twinpeaks', crop: FULL, widths: LARGE },
   { photo: 'twinpeaks', out: 'work/twinpeaks-table', crop: [0.735, 0.28, 0.265, 0.6], widths: MEDIUM },
   { photo: 'twinpeaksIsland', out: 'work/twinpeaks-island', crop: FULL, widths: MEDIUM },
-  { photo: 'stfrancis', out: 'work/stfrancis', crop: FULL, widths: LARGE, drawn: true },
+  { photo: 'stfrancis', out: 'work/stfrancis', crop: FULL, widths: LARGE },
   { photo: 'stfrancis', out: 'work/stfrancis-corner', crop: [0, 0.3, 0.36, 0.68], widths: MEDIUM },
   { photo: 'stfrancisTable', out: 'work/stfrancis-table', crop: FULL, widths: MEDIUM },
-  { photo: 'pointreyes', out: 'work/pointreyes', crop: FULL, widths: LARGE, drawn: true },
+  { photo: 'pointreyes', out: 'work/pointreyes', crop: FULL, widths: LARGE },
   { photo: 'pointreyesEvening', out: 'work/pointreyes-evening', crop: FULL, widths: MEDIUM },
   { photo: 'pointreyesTable', out: 'work/pointreyes-table', crop: FULL, widths: MEDIUM },
 
-  { photo: 'living', out: 'rooms/living', crop: [0, 0, 0.95, 1], widths: MEDIUM, drawn: true },
+  { photo: 'living', out: 'rooms/living', crop: [0, 0, 0.95, 1], widths: MEDIUM },
   { photo: 'kitchen', out: 'rooms/kitchen', crop: [0.32, 0, 0.68, 0.98], widths: MEDIUM },
   { photo: 'bedroom', out: 'rooms/bedroom', crop: FULL, widths: MEDIUM },
   { photo: 'bath', out: 'rooms/bath', crop: FULL, widths: MEDIUM },
@@ -84,8 +81,8 @@ const IMAGES = [
   { photo: 'tourBedroom', out: 'tour/bedroom', crop: FULL, widths: MEDIUM },
   { photo: 'tourBath', out: 'tour/bath', crop: FULL, widths: MEDIUM },
 
-  { photo: 'serviceKitchen', out: 'services/kitchen', crop: FULL, widths: MEDIUM, drawn: true },
-  { photo: 'serviceFurnish', out: 'services/furnish', crop: FULL, widths: MEDIUM, drawn: true },
+  { photo: 'serviceKitchen', out: 'services/kitchen', crop: FULL, widths: MEDIUM },
+  { photo: 'serviceFurnish', out: 'services/furnish', crop: FULL, widths: MEDIUM },
 
   { photo: 'drawing', out: 'studio/drawing', crop: [0.26, 0.4, 0.74, 0.44], widths: MEDIUM },
   { photo: 'samples', out: 'studio/samples', crop: [0, 0.24, 1, 0.62], widths: MEDIUM },
@@ -139,25 +136,6 @@ async function write(image, file) {
   console.log(`${file.slice(ROOT.length + 1)}  ${Math.round(size / 1024)}kB`);
 }
 
-/**
-  Turns a photograph into an ink drawing: subtract a wide blur from a narrow one,
-  and what is left is the dark side of every edge.
-*/
-async function drawn(image, width) {
-  const { data, info } = await image.clone().resize({ width }).greyscale().median(3).normalise().raw().toBuffer({ resolveWithObject: true });
-  const blurred = (sigma) =>
-    sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } }).toColourspace('b-w').blur(sigma).raw().toBuffer();
-  const scale = width / 1600;
-  const [fine, wide] = await Promise.all([blurred(Math.max(0.8, 1.5 * scale)), blurred(Math.max(1.28, 2.4 * scale))]);
-  const pixels = Buffer.alloc(info.width * info.height * 3);
-  for (let i = 0; i < info.width * info.height; i += 1) {
-    const edge = (wide[i] - fine[i]) / 255;
-    const ink = Math.min(1, Math.max(0, (edge * 18 - 0.09) * 3));
-    for (let c = 0; c < 3; c += 1) pixels[i * 3 + c] = Math.round(PAPER[c] + (INK[c] - PAPER[c]) * ink);
-  }
-  return sharp(pixels, { raw: { width: info.width, height: info.height, channels: 3 } });
-}
-
 async function writePair(image, base, quality) {
   await write(image.clone().avif({ quality: quality.avif, effort: 6 }), `${base}.avif`);
   await write(image.clone().webp({ quality: quality.webp, effort: 6 }), `${base}.webp`);
@@ -165,16 +143,11 @@ async function writePair(image, base, quality) {
 
 const missing = (base) => FORCE || !existsSync(`${base}.avif`) || !existsSync(`${base}.webp`);
 
-for (const { photo, out, crop, widths, drawn: alsoDrawn } of IMAGES) {
+for (const { photo, out, crop, widths } of IMAGES) {
   mkdirSync(dirname(join(ROOT, out)), { recursive: true });
   for (const width of widths) {
     const base = join(ROOT, `${out}-${width}`);
     if (missing(base)) await writePair((await cropped(photo, crop)).resize({ width }), base, { avif: 58, webp: 78 });
-  }
-  if (!alsoDrawn) continue;
-  for (const width of [900, 1600]) {
-    const base = join(ROOT, 'drawings', `${basename(out)}-${width}`);
-    if (missing(base)) await writePair(await drawn(await cropped(photo, crop), width), base, { avif: 42, webp: 45 });
   }
 }
 

@@ -113,11 +113,11 @@
   color: var(--fog);
 }
 
-.next .drawn {
+.next .photo {
   height: 100%;
 }
 
-.next .drawn::after {
+.next .photo::after {
   content: "";
   position: absolute;
   inset: 40% 0 0;
@@ -158,11 +158,6 @@
 @media (hover: hover) {
   .next:hover .next__arrow {
     transform: translateX(0.2em);
-  }
-
-  /* The drawing has already filled in, so hovering does not bring it back. */
-  .next:hover .develops.is-seen .drawn__sheet {
-    clip-path: inset(0 0 0 100%);
   }
 }
 

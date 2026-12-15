@@ -13,7 +13,6 @@ const PARTS = {
   '.hero': () => import('./modules/hero.js').then((part) => part.initHero()),
   '.work': () => import('./modules/work.js').then((part) => part.initWork()),
   '.rooms': () => import('./modules/rooms.js').then((part) => part.initRooms()),
-  '.develops': () => import('./modules/develop.js').then((part) => part.initDevelop()),
   '.compare': () => import('./modules/compare.js').then((part) => part.initCompare()),
   '.map': () => import('./modules/map.js').then((part) => part.initMap()),
   '.materials': () => import('./modules/materials.js').then((part) => part.initMaterials()),

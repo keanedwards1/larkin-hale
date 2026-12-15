@@ -50,7 +50,7 @@ To add a page, copy an existing one, keep its `<!-- partial:... -->` marks, and 
 | `js/main.js` | Loads each script only where its part of the page exists |
 | `js/modules/` | One file for each interactive part |
 | `scripts/dev.mjs` | Runs the site on your computer |
-| `scripts/images.mjs` | Builds photos, line drawings and material samples |
+| `scripts/images.mjs` | Builds photos and material samples |
 | `vercel.json` | Clean addresses, caching and security headers |
 
 ## Images
@@ -62,8 +62,9 @@ node scripts/images.mjs
 
 The script builds only the files that are missing, and downloads a photograph only when it needs it. To rebuild one image after changing its crop, delete that image and run the script again. `--force` rebuilds everything.
 
-Two things depend on exact positions:
+Three things depend on exact positions:
 
+- Each file in `assets/drawings/` is traced by hand over that home's main photograph. If you change the photograph or its crop, trace it again.
 - The homepage drawing is traced by hand over one photograph, 2000 x 1334. A new photograph needs a new drawing in `index.html`, and new `792` and `1180` positions in `css/sections/hero.css`.
 - Each material sample is a square cut from a room. If you change a `cut` in `scripts/images.mjs`, change the matching `data-cut` in `materials.html`.
 
