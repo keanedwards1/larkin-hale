@@ -1,0 +1,302 @@
+/*
+  The main navigation. Each section has a link and, beside it, a button that
+  opens its panel. All panels share one sheet, so moving between sections
+  reshapes the sheet instead of closing one panel and opening another.
+*/
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  font-size: var(--text-small);
+}
+
+.nav__list {
+  display: flex;
+  gap: var(--s4);
+}
+
+.nav__item {
+  display: flex;
+  align-items: center;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  font-weight: 500;
+}
+
+.nav__toggle {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 2.75rem;
+}
+
+.nav__toggle svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  transition: transform 420ms var(--ease);
+}
+
+.nav__toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* The line under the header slides to the open section. */
+.nav__link,
+.nav__toggle {
+  position: relative;
+}
+
+.nav__item::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: var(--left, 0);
+  width: var(--width, 0);
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease);
+}
+
+.nav__item.is-open::after {
+  transform: none;
+}
+
+.nav__link[aria-current]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0.6rem;
+  left: 0;
+  height: 1px;
+  background: currentcolor;
+}
+
+.header__sheet,
+.mega {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+}
+
+/* Cut, not resized: the sheet keeps one size and only its visible part changes. */
+.header__sheet {
+  z-index: -1;
+  height: 100vh;
+  background: var(--fog);
+  clip-path: inset(0 0 calc(100% - var(--open, 0px)) 0);
+  pointer-events: none;
+  transition: clip-path 560ms var(--ease);
+}
+
+.mega {
+  padding-block: var(--s5) var(--s5);
+  visibility: hidden;
+  clip-path: inset(0 0 calc(100% - var(--open, 0px)) 0);
+  transition:
+    clip-path 560ms var(--ease),
+    visibility 0s 560ms;
+}
+
+/* Nothing in the panels loads until someone reaches for the navigation. */
+.header:not(.is-armed) .mega {
+  display: none;
+}
+
+.nav__item.is-open .mega {
+  visibility: visible;
+  transition:
+    clip-path 560ms var(--ease),
+    visibility 0s;
+}
+
+.nav__item:not(.is-open) .mega > * {
+  opacity: 0;
+  transform: translateX(var(--shift, 0));
+}
+
+.mega > * {
+  transition:
+    opacity 220ms linear,
+    transform 560ms var(--ease);
+}
+
+.mega__shade {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms linear;
+}
+
+.mega__shade.is-on {
+  opacity: 0.45;
+}
+
+.mega__grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  grid-template-rows: 1fr auto;
+  column-gap: var(--s7);
+}
+
+.mega__homes a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.mega__name {
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 1rem + 0.9vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.mega__type {
+  color: var(--ink-soft);
+}
+
+.mega__homes .mega__name {
+  transition: transform 420ms var(--ease);
+}
+
+.mega__homes a:hover .mega__name,
+.mega__homes a:focus-visible .mega__name {
+  transform: translateX(0.5rem);
+}
+
+.mega__homes [aria-current] .mega__name {
+  color: var(--orange);
+}
+
+.mega__foot {
+  grid-row: 2;
+  align-self: end;
+  padding-top: var(--s2);
+}
+
+.mega__stage {
+  position: relative;
+  grid-area: 1 / 2 / span 2 / auto;
+  min-height: clamp(18rem, 44vh, 26rem);
+  overflow: hidden;
+  background: var(--fog-deep);
+}
+
+.mega__stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mega__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+
+.mega__card {
+  display: grid;
+  row-gap: 0.15rem;
+}
+
+.mega__card > :first-child {
+  margin-bottom: var(--s2);
+  aspect-ratio: 16 / 10;
+}
+
+.mega__swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  overflow: hidden;
+}
+
+.mega__swatches img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+
+.mega__letter {
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+}
+
+.mega__letter svg {
+  width: 30%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.75;
+  transition: transform 560ms var(--ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mega__card:hover .mega__swatches img {
+    transform: scale(1.12);
+  }
+
+  .mega__card:hover .mega__letter svg {
+    transform: translateY(-0.5rem) rotate(-3deg);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .nav {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .nav__toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) and (scripting: none) {
+  .nav {
+    display: flex;
+  }
+
+  .nav .button {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav *,
+  .header__sheet,
+  .mega__shade {
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mega__card .drawn img {
+    transition: transform 900ms var(--ease);
+  }
+
+  .mega__card:hover .drawn img {
+    transform: scale(1.03);
+  }
+}

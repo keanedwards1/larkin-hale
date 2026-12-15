@@ -1,6 +1,6 @@
 import { prefersReducedMotion } from './motion.js';
 
-/** The wordmark rises behind the sill the first time it is seen. */
+/** The wordmark rises into place the first time it is seen. */
 export function initFooter() {
   const mark = document.querySelector('.footer__mark');
   if (!mark || prefersReducedMotion()) return;

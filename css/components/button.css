@@ -111,3 +111,14 @@
     background-size: 0 1px;
   }
 }
+
+/* A link inside a sentence. */
+.page__link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.page__link:hover {
+  color: var(--orange);
+}

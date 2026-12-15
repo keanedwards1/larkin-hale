@@ -17,52 +17,63 @@
 }
 
 .footer__cols {
-  row-gap: var(--s5);
-  margin-top: clamp(4rem, 9vw, 8rem);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--s5) var(--gap);
+  margin-top: clamp(3.5rem, 7vw, 6rem);
   padding-top: var(--s4);
   border-top: 1px solid var(--line-dark);
 }
 
-.footer__cols > * {
-  grid-column: span 3;
+/* The contact page already asks. */
+body:has(.brief) .footer__lead {
+  display: none;
 }
 
-.footer__cols > :last-child {
-  grid-column: 10 / -1;
+body:has(.brief) .footer__cols {
+  margin-top: 0;
 }
 
-/* Lines up with the 44px links beside it. */
 .footer__cols p {
-  padding-block: calc((2.75rem - 1.55em) / 2);
-}
-
-.footer__cols .link {
-  font-weight: 400;
+  margin-top: var(--s2);
+  color: var(--sage);
 }
 
 .footer__nav {
-  display: flex;
-  gap: var(--s5);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s5) var(--gap);
 }
 
-/* The wordmark stands behind the sill. */
+.footer__nav .link--quiet {
+  min-height: 2.25rem;
+  color: var(--sage);
+  font-weight: 400;
+}
+
+.footer__nav .link--quiet:hover {
+  color: var(--fog);
+}
+
+.footer__space {
+  width: 0.2em;
+}
+
 .footer__mark {
   display: flex;
   justify-content: space-between;
-  height: 0.75em;
   margin-top: clamp(2rem, 5vw, 4rem);
   overflow: hidden;
-  border-bottom: 1px solid var(--line-dark);
   color: var(--sage);
   font-family: var(--serif);
-  /* The word is 4.36em wide, so this fills the wrap. */
-  font-size: calc((100vw - 2 * var(--gutter)) / 4.46);
-  line-height: 0.92;
+  /* The name is 5.1em wide with its space, so this fills the wrap. */
+  font-size: calc((100vw - 2 * var(--gutter)) / 5.12);
+  line-height: 1;
   letter-spacing: -0.03em;
   user-select: none;
 }
 
-/* Optical edges: the ink of the C and the t, not their boxes, meets the margins. */
+/* Optical edges: the ink of the L and the e, not their boxes, meets the margins. */
 .footer__mark :first-child {
   margin-left: -0.025em;
 }
@@ -77,7 +88,7 @@
   justify-content: space-between;
   column-gap: var(--s5);
   align-items: center;
-  padding-block: var(--s3);
+  padding-block: var(--s2) var(--s4);
   color: var(--sage);
   font-size: var(--text-small);
 }
@@ -88,7 +99,7 @@
   }
 
   .footer__mark.is-waiting span {
-    transform: translateY(80%);
+    transform: translateY(100%);
   }
 }
 
@@ -103,24 +114,18 @@
     margin-top: var(--s5);
   }
 
-  .footer__cols > *,
-  .footer__cols > :last-child {
-    grid-column: span 6;
+  .footer__cols {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 39.99rem) {
-  .footer__cols {
-    row-gap: var(--s2);
+  .footer__nav {
+    grid-template-columns: 1fr 1fr;
   }
 
   .footer__act,
   .footer__act .button {
     width: 100%;
-  }
-
-  .footer__cols > *,
-  .footer__cols > :last-child {
-    grid-column: 1 / -1;
   }
 }

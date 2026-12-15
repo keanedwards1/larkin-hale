@@ -34,7 +34,7 @@
 .menu__inner {
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
   height: 100%;
   padding-bottom: max(var(--gutter), env(safe-area-inset-bottom));
   overflow-y: auto;
@@ -50,38 +50,118 @@
 
 .menu__links {
   align-self: center;
-  border-top: 1px solid var(--line-dark);
+  padding-block: var(--s4);
 }
 
-.menu__links li {
+.menu__group,
+.menu__link {
   border-bottom: 1px solid var(--line-dark);
 }
 
-.menu__links a {
+.menu__group:first-child {
+  border-top: 1px solid var(--line-dark);
+}
+
+.menu__group summary,
+.menu__link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s4);
-  padding-block: clamp(0.5rem, 1.6svh, 1rem);
+  padding-block: clamp(0.55rem, 1.7svh, 1rem);
   font-family: var(--serif);
-  font-size: clamp(2.5rem, 13vw, 4rem);
-  line-height: 1;
+  font-size: clamp(2.125rem, 5.4svh, 3rem);
+  line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-.menu__links img,
-.menu__links svg {
-  width: clamp(5.5rem, 30vw, 8rem);
-  height: clamp(4rem, 11svh, 6rem);
+.menu__group summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu__group summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu__group summary svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.25;
+}
+
+.menu__group summary path:last-child {
+  transform-origin: center;
+  transition: transform 420ms var(--ease);
+}
+
+.menu__group[open] summary path:last-child {
+  transform: rotate(90deg);
+}
+
+/* Browsers that can animate to a natural height do; the rest open at once. */
+.menu__group {
+  interpolate-size: allow-keywords;
+}
+
+.menu__group::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 520ms var(--ease),
+    content-visibility 520ms allow-discrete;
+}
+
+.menu__group[open]::details-content {
+  height: auto;
+}
+
+.menu__rail {
+  display: flex;
+  gap: var(--s2);
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.menu__rail li {
+  flex: none;
+  width: min(60vw, 15rem);
+  scroll-snap-align: start;
+}
+
+.menu__rail a {
+  display: block;
+}
+
+.menu__rail img {
+  width: 100%;
+  margin-bottom: var(--s1);
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
-.menu__links svg {
-  padding: 1.25rem;
-  background: var(--orange);
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.25;
+.menu__all {
+  margin-block: 0.25rem 0.5rem;
+}
+
+.menu__sub {
+  padding-bottom: var(--s3);
+}
+
+.menu__sub a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.125rem;
+}
+
+.menu__links [aria-current="page"] {
+  color: var(--sage);
 }
 
 .menu__foot {
@@ -94,22 +174,30 @@
   width: 100%;
 }
 
-.menu__links li,
+.menu__links > *,
 .menu__foot,
 .menu__bar .wordmark {
   animation: menu-in 620ms calc(260ms + var(--i, 0) * 60ms) var(--ease) both;
 }
 
-.menu__links li:nth-child(2) {
+.menu__links > :nth-child(2) {
   --i: 1;
 }
 
-.menu__links li:nth-child(3) {
+.menu__links > :nth-child(3) {
   --i: 2;
 }
 
-.menu__foot {
+.menu__links > :nth-child(4) {
   --i: 3;
+}
+
+.menu__links > :nth-child(5) {
+  --i: 4;
+}
+
+.menu__foot {
+  --i: 5;
 }
 
 .menu.is-closing .menu__shutter {

@@ -82,6 +82,11 @@ address {
   html {
     scroll-behavior: smooth;
   }
+
+  /* A home's photograph carries over from one page to the next. */
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 main:focus {

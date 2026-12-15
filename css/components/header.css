@@ -13,15 +13,17 @@
   z-index: -1;
   background: var(--fog);
   border-bottom: 1px solid var(--line);
-  opacity: 0;
   transition: opacity var(--fast) linear;
 }
 
-.header.is-solid::before {
-  opacity: 1;
+/* Clear over the homepage photograph until the page moves or a menu opens. */
+@media (scripting: enabled) {
+  body:has(.hero) .header:not(.is-solid, .is-open)::before {
+    opacity: 0;
+  }
 }
 
-.header.is-away:not(:focus-within) {
+.header.is-away:not(:focus-within, .is-open) {
   transform: translateY(-101%);
 }
 
@@ -42,6 +44,7 @@
   font-size: 1.625rem;
   line-height: 1;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 /* A bay window seen from above. */
@@ -51,18 +54,6 @@
   fill: none;
   stroke: currentcolor;
   stroke-width: 2;
-}
-
-.header__nav {
-  display: flex;
-  align-items: center;
-  gap: var(--s5);
-  font-size: var(--text-small);
-}
-
-.header__nav ul {
-  display: flex;
-  gap: var(--s5);
 }
 
 .menu-toggle {
@@ -106,10 +97,6 @@
 }
 
 @media (max-width: 47.99rem) {
-  .header__nav {
-    display: none;
-  }
-
   .menu-toggle {
     display: grid;
   }
@@ -117,27 +104,7 @@
 
 /* Without scripts the menu cannot open, so the links stay on show. */
 @media (max-width: 47.99rem) and (scripting: none) {
-  .header__nav {
-    display: flex;
-  }
-
-  .header__nav .button,
   .menu-toggle {
     display: none;
-  }
-}
-
-/* Wide screens put the wordmark over the window frame, so it gets its own plate. */
-@media (min-width: 48rem) {
-  .header .wordmark {
-    margin-left: -0.75rem;
-    padding-inline: 0.75rem;
-    background: var(--fog);
-  }
-}
-
-@media (scripting: none) {
-  .header::before {
-    opacity: 1;
   }
 }
