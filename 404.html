@@ -3,33 +3,249 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Page not found, Casement</title>
+  <title>Page not found, Larkin Hale</title>
   <meta name="description" content="This page is not here.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Page not found, Larkin Hale">
+  <meta property="og:description" content="This page is not here.">
+  <meta property="og:image" content="/assets/images/hero/hero-1280.webp">
+  <!-- partial:head -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#edf0ee">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/hedvig-letters-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/components/button.css">
+  <link rel="stylesheet" href="/css/components/drawn.css">
   <link rel="stylesheet" href="/css/components/header.css">
+  <link rel="stylesheet" href="/css/components/mega.css">
+  <link rel="stylesheet" href="/css/components/menu.css">
+  <link rel="stylesheet" href="/css/components/footer.css">
+  <script type="module" src="/js/main.js"></script>
+  <!-- /partial:head -->
   <link rel="stylesheet" href="/css/components/page.css">
 </head>
 <body>
+  <!-- partial:header -->
   <a class="skip" href="#main">Skip to content</a>
-  <header class="page__header wrap">
-    <a class="wordmark" href="/" aria-label="Casement, home">
-      <svg class="wordmark__mark" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 1 8 13H20L27 1"/></svg>
-      Casement
-    </a>
+
+  <header class="header">
+    <div class="header__sheet"></div>
+    <div class="wrap header__bar">
+      <a class="wordmark" href="/" aria-label="Larkin Hale, home">
+        <svg class="wordmark__mark" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 1 8 13H20L27 1"/></svg>
+        Larkin Hale
+      </a>
+      <nav class="nav" aria-label="Main">
+        <ul class="nav__list">
+          <li class="nav__item" data-mega>
+            <a class="nav__link" href="/work">Work</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-work" aria-label="Work menu">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+            </button>
+            <div class="mega wrap" id="mega-work">
+              <div class="mega__grid">
+                <ul class="mega__homes">
+                  <li><a href="/work/mill-valley"><span class="mega__name">Mill Valley</span> <span class="mega__type">House in the trees</span></a></li>
+                  <li><a href="/work/bernal-heights"><span class="mega__name">Bernal Heights</span> <span class="mega__type">Hillside house</span></a></li>
+                  <li><a href="/work/twin-peaks"><span class="mega__name">Twin Peaks</span> <span class="mega__type">New build</span></a></li>
+                  <li><a href="/work/st-francis-wood"><span class="mega__name">St. Francis Wood</span> <span class="mega__type">Family house</span></a></li>
+                  <li><a href="/work/cole-valley"><span class="mega__name">Cole Valley</span> <span class="mega__type">Flat</span></a></li>
+                  <li><a href="/work/point-reyes"><span class="mega__name">Point Reyes</span> <span class="mega__type">Weekend house</span></a></li>
+                </ul>
+                <div class="mega__stage" aria-hidden="true">
+                  <img src="/assets/images/work/millvalley-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                  <img src="/assets/images/work/bernal-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                  <img src="/assets/images/work/twinpeaks-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                  <img src="/assets/images/work/stfrancis-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                  <img src="/assets/images/rooms/living-640.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                  <img src="/assets/images/work/pointreyes-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
+                </div>
+                <p class="mega__foot"><a class="link" href="/work"><span>All homes</span></a></p>
+              </div>
+            </div>
+          </li>
+          <li class="nav__item" data-mega>
+            <a class="nav__link" href="/services">Services</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-services" aria-label="Services menu">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+            </button>
+            <div class="mega wrap" id="mega-services">
+              <ul class="mega__cards">
+                <li><a class="mega__card" href="/services#whole-homes">
+                  <span class="drawn"><img src="/assets/images/work/millvalley-kitchen-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></span>
+                  <span class="mega__name">Whole homes</span>
+                  <span class="mega__type">Every room, from plans to lamps</span>
+                </a></li>
+                <li><a class="mega__card" href="/services#kitchens-and-baths">
+                  <span class="drawn"><img src="/assets/images/services/kitchen-640.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></span>
+                  <span class="mega__name">Kitchens and baths</span>
+                  <span class="mega__type">Layout, cabinets, stone</span>
+                </a></li>
+                <li><a class="mega__card" href="/services#furnishing">
+                  <span class="drawn"><img src="/assets/images/services/furnish-640.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></span>
+                  <span class="mega__name">Furnishing</span>
+                  <span class="mega__type">Furniture, rugs, lamps</span>
+                </a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav__item" data-mega>
+            <a class="nav__link" href="/studio">Studio</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-studio" aria-label="Studio menu">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+            </button>
+            <div class="mega wrap" id="mega-studio">
+              <ul class="mega__cards">
+                <li><a class="mega__card" href="/studio">
+                  <span class="drawn"><img src="/assets/images/studio/drawing-640.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></span>
+                  <span class="mega__name">The studio</span>
+                  <span class="mega__type">How we work, and where</span>
+                </a></li>
+                <li><a class="mega__card" href="/materials">
+                  <span class="mega__swatches"><img src="/assets/images/swatches/leather.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/slate.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/weaving.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/oak.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/knit.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/travertine.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/herringbone.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/images/swatches/velvet.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+                  <span class="mega__name">Materials</span>
+                  <span class="mega__type">Pick one, see the room it&rsquo;s in</span>
+                </a></li>
+                <li><a class="mega__card" href="/contact">
+                  <span class="mega__letter"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M1 1H47V31H1ZM1 1 24 18 47 1"/></svg></span>
+                  <span class="mega__name">Contact</span>
+                  <span class="mega__type">Mission District, San Francisco</span>
+                </a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="button" href="/contact">
+          Start a project
+          <svg class="button__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
+        </a>
+      </nav>
+      <button class="menu-toggle menu-toggle--open" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">
+        <span class="menu-toggle__lines"><i></i><i></i></span>
+      </button>
+    </div>
   </header>
-  <main class="page wrap" id="main" tabindex="-1">
-    <h1 class="title">No room here</h1>
-    <p class="page__lead">We couldn&rsquo;t find that page.</p>
-    <a class="button" href="/">
-      Back to the homepage
-      <svg class="button__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
-    </a>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu__shutter"></div>
+    <div class="menu__shutter"></div>
+    <div class="menu__inner wrap">
+      <div class="menu__bar">
+        <a class="wordmark" href="/" aria-label="Larkin Hale, home">
+          <svg class="wordmark__mark" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 1 8 13H20L27 1"/></svg>
+          Larkin Hale
+        </a>
+        <button class="menu-toggle menu-toggle--close" type="button" aria-label="Close menu">
+          <span class="menu-toggle__lines"><i></i><i></i></span>
+        </button>
+      </div>
+      <nav class="menu__links" aria-label="Menu">
+          <details class="menu__group" name="menu">
+            <summary>Work <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17"/><path d="M10 3V17"/></svg></summary>
+            <ul class="menu__rail">
+              <li><a href="/work/mill-valley"><img src="/assets/images/work/millvalley-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> Mill Valley</a></li>
+              <li><a href="/work/bernal-heights"><img src="/assets/images/work/bernal-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> Bernal Heights</a></li>
+              <li><a href="/work/twin-peaks"><img src="/assets/images/work/twinpeaks-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> Twin Peaks</a></li>
+              <li><a href="/work/st-francis-wood"><img src="/assets/images/work/stfrancis-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> St. Francis Wood</a></li>
+              <li><a href="/work/cole-valley"><img src="/assets/images/rooms/living-640.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> Cole Valley</a></li>
+              <li><a href="/work/point-reyes"><img src="/assets/images/work/pointreyes-900.webp" width="900" height="600" alt="" loading="lazy" decoding="async"> Point Reyes</a></li>
+            </ul>
+            <a class="link menu__all" href="/work"><span>All homes</span></a>
+          </details>
+          <details class="menu__group" name="menu">
+            <summary>Services <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17"/><path d="M10 3V17"/></svg></summary>
+            <ul class="menu__sub">
+              <li><a href="/services#whole-homes">Whole homes</a></li>
+              <li><a href="/services#kitchens-and-baths">Kitchens and baths</a></li>
+              <li><a href="/services#furnishing">Furnishing</a></li>
+            </ul>
+          </details>
+        <a class="menu__link" href="/studio">Studio</a>
+        <a class="menu__link" href="/materials">Materials</a>
+        <a class="menu__link" href="/contact">Contact</a>
+      </nav>
+      <div class="menu__foot">
+        <a class="button button--light" href="/contact">
+          Start a project
+          <svg class="button__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
+        </a>
+        <p>San Francisco and Marin</p>
+      </div>
+    </div>
+  </dialog>
+  <!-- /partial:header -->
+
+  <main id="main" tabindex="-1">
+    <div class="page page--lost wrap">
+      <h1 class="title">No room here</h1>
+      <p class="page__lead">We couldn&rsquo;t find that page.</p>
+      <a class="button" href="/work">
+        See the homes
+        <svg class="button__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
+      </a>
+    </div>
   </main>
+
+  <!-- partial:footer -->
+  <footer class="footer on-dark">
+    <div class="wrap">
+      <div class="grid footer__lead">
+        <h2 class="footer__title">Tell us about your place</h2>
+        <div class="footer__act">
+          <a class="button" href="/contact">
+            Start a project
+            <svg class="button__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <address><a class="link" href="mailto:hello@larkinhale.example"><span>hello@larkinhale.example</span></a></address>
+          <p>Mission District, San Francisco<br>Visits by appointment</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer__nav">
+            <li>
+              <a class="link footer__head" href="/work"><span>Work</span></a>
+              <ul>
+                <li><a class="link link--quiet" href="/work/mill-valley"><span>Mill Valley</span></a></li>
+                <li><a class="link link--quiet" href="/work/bernal-heights"><span>Bernal Heights</span></a></li>
+                <li><a class="link link--quiet" href="/work/twin-peaks"><span>Twin Peaks</span></a></li>
+                <li><a class="link link--quiet" href="/work/st-francis-wood"><span>St. Francis Wood</span></a></li>
+                <li><a class="link link--quiet" href="/work/cole-valley"><span>Cole Valley</span></a></li>
+                <li><a class="link link--quiet" href="/work/point-reyes"><span>Point Reyes</span></a></li>
+              </ul>
+            </li>
+            <li>
+              <a class="link footer__head" href="/services"><span>Services</span></a>
+              <ul>
+                <li><a class="link link--quiet" href="/services#whole-homes"><span>Whole homes</span></a></li>
+                <li><a class="link link--quiet" href="/services#kitchens-and-baths"><span>Kitchens and baths</span></a></li>
+                <li><a class="link link--quiet" href="/services#furnishing"><span>Furnishing</span></a></li>
+              </ul>
+            </li>
+            <li>
+              <a class="link footer__head" href="/studio"><span>Studio</span></a>
+              <ul>
+                <li><a class="link link--quiet" href="/materials"><span>Materials</span></a></li>
+                <li><a class="link link--quiet" href="/contact"><span>Contact</span></a></li>
+                <li><a class="link link--quiet" href="/privacy"><span>Privacy</span></a></li>
+                <li><a class="link link--quiet" href="/credits"><span>Photo credits</span></a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="wrap footer__mark" aria-hidden="true"><span style="--n: 0">L</span><span style="--n: 1">a</span><span style="--n: 2">r</span><span style="--n: 3">k</span><span style="--n: 4">i</span><span style="--n: 5">n</span><span class="footer__space"></span><span style="--n: 7">H</span><span style="--n: 8">a</span><span style="--n: 9">l</span><span style="--n: 10">e</span></div>
+    <div class="wrap footer__legal">
+      <p>Larkin Hale is a made-up studio. This is a sample site.</p>
+    </div>
+  </footer>
+  <!-- /partial:footer -->
 </body>
 </html>

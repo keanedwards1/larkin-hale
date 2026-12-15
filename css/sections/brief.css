@@ -1,0 +1,215 @@
+.brief {
+  padding-block: calc(var(--header) + clamp(1.5rem, 4vw, 3.5rem)) var(--section);
+}
+
+.brief__title {
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.brief__form {
+  display: grid;
+  grid-template-columns: minmax(16rem, 3fr) 3fr 5fr;
+  gap: var(--s5) clamp(1.5rem, 4vw, 4rem);
+}
+
+.brief fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.brief legend {
+  margin-bottom: var(--s3);
+  padding: 0;
+  font-weight: 500;
+}
+
+.brief__side {
+  display: grid;
+  align-content: start;
+  gap: var(--s5);
+}
+
+.brief__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+
+.choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice input,
+.brief .plan__room input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--ink-soft);
+  font-size: var(--text-small);
+  font-weight: 500;
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.choice:hover span {
+  background: var(--fog-deep);
+}
+
+.choice input:checked + span {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--fog);
+}
+
+.choice input:focus-visible + span,
+.brief .plan__room:has(:focus-visible) {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.brief .plan__room {
+  cursor: pointer;
+}
+
+.brief .plan__room:has(:focus-visible) {
+  outline-offset: -8px;
+}
+
+.brief .plan:has([value="bedroom"]:checked) [data-floor="bedroom"],
+.brief .plan:has([value="bath"]:checked) [data-floor="bath"],
+.brief .plan:has([value="kitchen"]:checked) [data-floor="kitchen"],
+.brief .plan:has([value="living room"]:checked) [data-floor="living"] {
+  fill: var(--sun);
+}
+
+.brief .plan:has([value="bedroom"]:not(:checked):hover) [data-floor="bedroom"],
+.brief .plan:has([value="bath"]:not(:checked):hover) [data-floor="bath"],
+.brief .plan:has([value="kitchen"]:not(:checked):hover) [data-floor="kitchen"],
+.brief .plan:has([value="living room"]:not(:checked):hover) [data-floor="living"] {
+  fill: #d6ddd8;
+}
+
+.brief__fields {
+  display: grid;
+  gap: var(--s4);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+}
+
+.field input {
+  width: 100%;
+  min-height: 3rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.brief__letter {
+  display: grid;
+  align-content: space-between;
+  gap: var(--s5);
+  min-height: 24rem;
+  padding: clamp(1.5rem, 3vw, 3rem);
+}
+
+.brief__words {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 1rem + 1.7vw, 2.375rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.brief__words mark {
+  background: linear-gradient(#e8654e, #e8654e) left bottom / 100% 2px no-repeat;
+  color: inherit;
+}
+
+.brief__words mark.is-new {
+  animation: underline 620ms var(--ease);
+}
+
+@keyframes underline {
+  from {
+    background-size: 0 2px;
+  }
+}
+
+.brief__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s5);
+}
+
+.brief__plain {
+  max-width: 38rem;
+  margin-top: var(--s5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brief__words mark.is-new {
+    animation: none;
+  }
+}
+
+/* Without scripts there is no letter to write, so the address does the job. */
+@media (scripting: none) {
+  .brief__form {
+    display: none;
+  }
+}
+
+@media (max-width: 74.99rem) {
+  .brief__form {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  }
+
+  .brief__letter {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .brief__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brief .plan {
+    width: min(100%, 48svh * 508 / 723, 22rem);
+  }
+
+  .brief__letter {
+    min-height: 0;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: var(--s6) var(--gutter);
+  }
+
+  .brief__send .button {
+    width: 100%;
+  }
+}
