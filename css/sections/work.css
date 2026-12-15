@@ -47,7 +47,7 @@
   that swing flat. Each later photograph slides in over the one before.
 */
 .work.is-live {
-  height: 400svh;
+  height: 600svh;
 }
 
 .is-live .work__pin {
@@ -114,7 +114,7 @@
 }
 
 .is-live .work__list {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   margin-top: 0;
 }
 
@@ -144,6 +144,7 @@
 
 .is-live .project__name {
   margin: 0;
+  font-size: clamp(1.125rem, 0.55rem + 1.2vw, 2rem);
 }
 
 .is-live .project__name a {
@@ -182,5 +183,37 @@
   .is-live .project__type {
     flex: none;
     font-size: var(--text-small);
+  }
+}
+
+/* Short phones: tighter names leave room for the photograph. */
+@media (max-width: 47.99rem) and (max-height: 42rem) {
+  .is-live .project {
+    padding-block: 0;
+  }
+
+  .is-live .project__name {
+    font-size: 1.125rem;
+  }
+
+  .is-live .project__name a {
+    min-height: 0;
+    padding-block: 0.3rem;
+  }
+}
+
+/* Five names share one row on a tablet, so each keeps to one line. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .is-live .work__list {
+    column-gap: var(--s2);
+  }
+
+  .is-live .project__name {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .is-live .project__type {
+    display: none;
   }
 }
