@@ -370,58 +370,59 @@
     </section>
 
     <section class="rooms" id="rooms" aria-labelledby="rooms-title">
-      <div class="rooms__side">
+      <div class="wrap">
         <h2 class="title" id="rooms-title">Take a look around</h2>
-        <div class="plan">
-          <svg class="plan__drawing" viewBox="26 26 508 723" aria-hidden="true">
-            <g class="plan__floors">
-                <path class="plan__floor" data-floor="bedroom" d="M30 30H330V250H30Z"/>
-                <path class="plan__floor" data-floor="bath" d="M330 30H530V250H330Z"/>
-                <path class="plan__floor" data-floor="kitchen" d="M165 250H530V460H165Z"/>
-                <path class="plan__floor" data-floor="living" d="M30 460H530V690H400L360 745H200L160 690H30Z"/>
-                <path class="plan__floor" d="M30 250H165V460H30Z"/>
-              </g>
-            <g class="plan__things">
-                <path d="M60 54H196V186H60ZM60 88H196M68 64H122V82H68ZM134 64H188V82H134ZM282 52H316V180H282ZM282 94H316M282 138H316"/><circle cx="254" cy="70" r="13"/><circle cx="254" cy="70" r="7"/>
-                <path d="M344 44H428V124H344ZM428 124V84M480 60H516V222H480ZM488 80H508V114H488ZM488 166H508V200H488Z"/><circle cx="386" cy="84" r="11"/>
-                <path d="M482 264H516V446H482M482 264V446M482 318H516M482 390H516M290 326H432V384H290ZM384 338H420V372H384Z"/><circle cx="493" cy="340" r="7"/><circle cx="507" cy="340" r="5"/><circle cx="493" cy="366" r="5"/><circle cx="507" cy="366" r="7"/>
-                <path d="M182 514H388V640H182ZM240 556C240 550 246 546 254 546H308C316 546 322 550 322 556V592C322 600 316 604 308 604H254C246 604 240 600 240 592ZM420 506H476C486 506 490 512 490 520V632C490 642 484 646 476 646H420C408 646 404 640 404 630V522C404 512 408 506 420 506ZM466 506V646M404 576H466"/>
-                <path d="M92 490C124 482 150 490 152 512C150 536 120 542 92 534C80 526 80 498 92 490ZM92 570C124 562 150 570 152 592C150 616 120 622 92 614C80 606 80 578 92 570ZM106 488V537M106 568V617"/>
-                <path d="M44 270H150M44 290H150M44 310H150M44 330H150M44 350H150M44 370H150M97 380V262M91 270 97 262 103 270"/>
-                <path d="M60 254A50 50 0 0 1 110 304V254M169 380A52 52 0 0 1 221 432H169M60 456A60 60 0 0 1 120 396V456M326 170A46 46 0 0 0 280 216H326"/>
-              </g>
-            <g class="plan__walls">
-                <path d="M200 745 160 690H30V26M26 30H534M530 26V690H400L360 745H196"/>
-                <path d="M30 250H60M110 250H530M330 30V170M330 216V250M165 250V380M165 432V460M30 460H60M120 460H260M440 460H530"/>
-              </g>
-            <path class="plan__windows" d="M90 30H250M390 30H470M530 300V420M168 701 194 737M214 745H346M366 737 392 701"/>
-          </svg>
-          <div role="group" aria-label="Rooms in the flat">
-            <button class="plan__room plan__room--bedroom" type="button" data-room="bedroom" aria-pressed="true">Bedroom</button>
-            <button class="plan__room plan__room--bath" type="button" data-room="bath" aria-pressed="false">Bath</button>
-            <button class="plan__room plan__room--kitchen" type="button" data-room="kitchen" aria-pressed="false">Kitchen</button>
-            <button class="plan__room plan__room--living" type="button" data-room="living" aria-pressed="false">Living room</button>
+        <div class="rooms__pair">
+          <div class="plan">
+            <svg class="plan__drawing" viewBox="26 26 508 723" aria-hidden="true">
+              <g class="plan__floors">
+                  <path class="plan__floor" data-floor="bedroom" d="M30 30H330V250H30Z"/>
+                  <path class="plan__floor" data-floor="bath" d="M330 30H530V250H330Z"/>
+                  <path class="plan__floor" data-floor="kitchen" d="M165 250H530V460H165Z"/>
+                  <path class="plan__floor" data-floor="living" d="M30 460H530V690H400L360 745H200L160 690H30Z"/>
+                  <path class="plan__floor" d="M30 250H165V460H30Z"/>
+                </g>
+              <g class="plan__things">
+                  <path d="M60 54H196V186H60ZM60 88H196M68 64H122V82H68ZM134 64H188V82H134ZM282 52H316V180H282ZM282 94H316M282 138H316"/><circle cx="254" cy="70" r="13"/><circle cx="254" cy="70" r="7"/>
+                  <path d="M344 44H428V124H344ZM428 124V84M480 60H516V222H480ZM488 80H508V114H488ZM488 166H508V200H488Z"/><circle cx="386" cy="84" r="11"/>
+                  <path d="M482 264H516V446H482M482 264V446M482 318H516M482 390H516M290 326H432V384H290ZM384 338H420V372H384Z"/><circle cx="493" cy="340" r="7"/><circle cx="507" cy="340" r="5"/><circle cx="493" cy="366" r="5"/><circle cx="507" cy="366" r="7"/>
+                  <path d="M182 514H388V640H182ZM240 556C240 550 246 546 254 546H308C316 546 322 550 322 556V592C322 600 316 604 308 604H254C246 604 240 600 240 592ZM420 506H476C486 506 490 512 490 520V632C490 642 484 646 476 646H420C408 646 404 640 404 630V522C404 512 408 506 420 506ZM466 506V646M404 576H466"/>
+                  <path d="M92 490C124 482 150 490 152 512C150 536 120 542 92 534C80 526 80 498 92 490ZM92 570C124 562 150 570 152 592C150 616 120 622 92 614C80 606 80 578 92 570ZM106 488V537M106 568V617"/>
+                  <path d="M44 270H150M44 290H150M44 310H150M44 330H150M44 350H150M44 370H150M97 380V262M91 270 97 262 103 270"/>
+                  <path d="M60 254A50 50 0 0 1 110 304V254M169 380A52 52 0 0 1 221 432H169M60 456A60 60 0 0 1 120 396V456M326 170A46 46 0 0 0 280 216H326"/>
+                </g>
+              <g class="plan__walls">
+                  <path d="M200 745 160 690H30V26M26 30H534M530 26V690H400L360 745H196"/>
+                  <path d="M30 250H60M110 250H530M330 30V170M330 216V250M165 250V380M165 432V460M30 460H60M120 460H260M440 460H530"/>
+                </g>
+              <path class="plan__windows" d="M90 30H250M390 30H470M530 300V420M168 701 194 737M214 745H346M366 737 392 701"/>
+            </svg>
+            <div role="group" aria-label="Rooms in the flat">
+              <button class="plan__room plan__room--bedroom" type="button" data-room="bedroom" aria-pressed="true">Bedroom</button>
+              <button class="plan__room plan__room--bath" type="button" data-room="bath" aria-pressed="false">Bath</button>
+              <button class="plan__room plan__room--kitchen" type="button" data-room="kitchen" aria-pressed="false">Kitchen</button>
+              <button class="plan__room plan__room--living" type="button" data-room="living" aria-pressed="false">Living room</button>
+            </div>
+          </div>
+          <div class="rooms__photos">
+            <picture data-photo-of="bedroom" class="is-shown">
+              <source type="image/avif" srcset="/assets/images/tour/bedroom-640.avif 640w, /assets/images/tour/bedroom-1200.avif 1200w, /assets/images/tour/bedroom-1800.avif 1800w" sizes="(min-width: 48rem) 64vw, 100vw">
+              <img src="/assets/images/tour/bedroom-1200.webp" srcset="/assets/images/tour/bedroom-640.webp 640w, /assets/images/tour/bedroom-1200.webp 1200w, /assets/images/tour/bedroom-1800.webp 1800w" sizes="(min-width: 48rem) 64vw, 100vw" width="1800" height="1200" alt="A bed with a fur throw, a log fire in the far wall and a shaggy cream rug under dark ceiling beams" loading="lazy" decoding="async">
+            </picture>
+            <picture data-photo-of="bath">
+              <source type="image/avif" srcset="/assets/images/tour/bath-640.avif 640w, /assets/images/tour/bath-1200.avif 1200w, /assets/images/tour/bath-1800.avif 1800w" sizes="(min-width: 48rem) 64vw, 100vw">
+              <img src="/assets/images/tour/bath-1200.webp" srcset="/assets/images/tour/bath-640.webp 640w, /assets/images/tour/bath-1200.webp 1200w, /assets/images/tour/bath-1800.webp 1800w" sizes="(min-width: 48rem) 64vw, 100vw" width="1800" height="1200" alt="Two stone basins on a pine washstand under a window, with a freestanding tub beside it" loading="lazy" decoding="async">
+            </picture>
+            <picture data-photo-of="kitchen">
+              <source type="image/avif" srcset="/assets/images/tour/kitchen-640.avif 640w, /assets/images/tour/kitchen-1200.avif 1200w, /assets/images/tour/kitchen-1800.avif 1800w" sizes="(min-width: 48rem) 64vw, 100vw">
+              <img src="/assets/images/tour/kitchen-1200.webp" srcset="/assets/images/tour/kitchen-640.webp 640w, /assets/images/tour/kitchen-1200.webp 1200w, /assets/images/tour/kitchen-1800.webp 1800w" sizes="(min-width: 48rem) 64vw, 100vw" width="1800" height="1200" alt="A gray kitchen with a black and white tiled stove wall and a long pine island" loading="lazy" decoding="async">
+            </picture>
+            <picture data-photo-of="living">
+              <source type="image/avif" srcset="/assets/images/tour/living-640.avif 640w, /assets/images/tour/living-1200.avif 1200w, /assets/images/tour/living-1800.avif 1800w" sizes="(min-width: 48rem) 64vw, 100vw">
+              <img src="/assets/images/tour/living-1200.webp" srcset="/assets/images/tour/living-640.webp 640w, /assets/images/tour/living-1200.webp 1200w, /assets/images/tour/living-1800.webp 1800w" sizes="(min-width: 48rem) 64vw, 100vw" width="1800" height="1200" alt="A dark corner sofa and a leather armchair around a low table, between two tall windows" loading="lazy" decoding="async">
+            </picture>
           </div>
         </div>
-        <p><a class="link" href="/work/cole-valley"><span>See the Cole Valley flat</span></a></p>
-      </div>
-      <div class="rooms__photos">
-        <picture data-photo-of="bedroom" class="is-shown">
-          <source type="image/avif" srcset="/assets/images/rooms/bedroom-640.avif 640w, /assets/images/rooms/bedroom-1200.avif 1200w, /assets/images/rooms/bedroom-1800.avif 1800w" sizes="(min-width: 48rem) 59vw, 100vw">
-          <img src="/assets/images/rooms/bedroom-1200.webp" srcset="/assets/images/rooms/bedroom-640.webp 640w, /assets/images/rooms/bedroom-1200.webp 1200w, /assets/images/rooms/bedroom-1800.webp 1800w" sizes="(min-width: 48rem) 59vw, 100vw" width="1800" height="1200" alt="A low oak bed with striped linen beside a wood bench and a potted plant" loading="lazy" decoding="async">
-        </picture>
-        <picture data-photo-of="bath">
-          <source type="image/avif" srcset="/assets/images/rooms/bath-640.avif 640w, /assets/images/rooms/bath-1200.avif 1200w, /assets/images/rooms/bath-1800.avif 1800w" sizes="(min-width: 48rem) 59vw, 100vw">
-          <img src="/assets/images/rooms/bath-1200.webp" srcset="/assets/images/rooms/bath-640.webp 640w, /assets/images/rooms/bath-1200.webp 1200w, /assets/images/rooms/bath-1800.webp 1800w" sizes="(min-width: 48rem) 59vw, 100vw" width="1800" height="1200" alt="A travertine shower with a half wall, next to a long stone basin on walnut drawers" loading="lazy" decoding="async">
-        </picture>
-        <picture data-photo-of="kitchen">
-          <source type="image/avif" srcset="/assets/images/rooms/kitchen-640.avif 640w, /assets/images/rooms/kitchen-1200.avif 1200w, /assets/images/rooms/kitchen-1800.avif 1800w" sizes="(min-width: 48rem) 59vw, 100vw">
-          <img src="/assets/images/rooms/kitchen-1200.webp" srcset="/assets/images/rooms/kitchen-640.webp 640w, /assets/images/rooms/kitchen-1200.webp 1200w, /assets/images/rooms/kitchen-1800.webp 1800w" sizes="(min-width: 48rem) 59vw, 100vw" width="1800" height="1729" alt="A galley kitchen with pale oak cabinets and dark stone counters" loading="lazy" decoding="async">
-        </picture>
-        <picture data-photo-of="living">
-          <source type="image/avif" srcset="/assets/images/rooms/living-640.avif 640w, /assets/images/rooms/living-1200.avif 1200w, /assets/images/rooms/living-1800.avif 1800w" sizes="(min-width: 48rem) 59vw, 100vw">
-          <img src="/assets/images/rooms/living-1200.webp" srcset="/assets/images/rooms/living-640.webp 640w, /assets/images/rooms/living-1200.webp 1200w, /assets/images/rooms/living-1800.webp 1800w" sizes="(min-width: 48rem) 59vw, 100vw" width="1800" height="1263" alt="Cream boucl&eacute; chairs and a white sofa around an ash table, with sun across the floor" loading="lazy" decoding="async">
-        </picture>
       </div>
     </section>
   </main>

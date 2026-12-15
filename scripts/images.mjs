@@ -38,6 +38,10 @@ const PHOTOS = {
   bedroom: 'photo-1589271243979-3153ef0dcbd7',
   bath: 'photo-1763485955497-f5ef5d178698',
   basin: 'photo-1763485956235-0f9a1217f58c',
+  tourLiving: 'photo-1768511731493-d3c2aa483bb5',
+  tourKitchen: 'photo-1768486637313-c7f709800444',
+  tourBedroom: 'photo-1768487422639-7ba3900d0f02',
+  tourBath: 'photo-1770941550709-a555ac4a69b3',
   serviceKitchen: 'photo-1738168362059-44a0b8a80b39',
   serviceFurnish: 'photo-1774311237295-a65a4c1ff38a',
   drawing: 'photo-1649688066810-59a394fc0fef',
@@ -74,6 +78,11 @@ const IMAGES = [
   { photo: 'bedroom', out: 'rooms/bedroom', crop: FULL, widths: MEDIUM },
   { photo: 'bath', out: 'rooms/bath', crop: FULL, widths: MEDIUM },
   { photo: 'basin', out: 'rooms/basin', crop: FULL, widths: MEDIUM },
+
+  { photo: 'tourLiving', out: 'tour/living', crop: FULL, widths: MEDIUM },
+  { photo: 'tourKitchen', out: 'tour/kitchen', crop: FULL, widths: MEDIUM },
+  { photo: 'tourBedroom', out: 'tour/bedroom', crop: FULL, widths: MEDIUM },
+  { photo: 'tourBath', out: 'tour/bath', crop: FULL, widths: MEDIUM },
 
   { photo: 'serviceKitchen', out: 'services/kitchen', crop: FULL, widths: MEDIUM, drawn: true },
   { photo: 'serviceFurnish', out: 'services/furnish', crop: FULL, widths: MEDIUM, drawn: true },

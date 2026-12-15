@@ -1,47 +1,23 @@
-/* One plan and one photograph. Choosing a room on the plan shows it. */
+/* One plan and one photograph at the same height. Choosing a room on the plan shows it. */
 .rooms {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  height: 100svh;
-  min-height: 36rem;
+  padding-block: var(--section);
 }
 
-.rooms__side {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: var(--s5);
-  padding: calc(var(--header) + 1.5rem) var(--gutter) var(--s5);
+/* Each side grows by its own shape, so the two always end level. */
+.rooms__pair {
+  display: flex;
+  gap: clamp(1.5rem, 4.5vw, 5rem);
+  margin-top: var(--s6);
 }
 
 .rooms .plan {
-  justify-self: center;
-  align-self: center;
-  height: 100%;
-  max-width: 100%;
-  max-height: 44rem;
-}
-
-.rooms .plan__drawing {
-  display: block;
-}
-
-.rooms .plan__room {
-  cursor: pointer;
-}
-
-.rooms .plan__room:focus-visible {
-  outline-offset: -8px;
-}
-
-.rooms .plan:has([data-room="bedroom"]:is([aria-pressed="true"], :hover)) [data-floor="bedroom"],
-.rooms .plan:has([data-room="bath"]:is([aria-pressed="true"], :hover)) [data-floor="bath"],
-.rooms .plan:has([data-room="kitchen"]:is([aria-pressed="true"], :hover)) [data-floor="kitchen"],
-.rooms .plan:has([data-room="living"]:is([aria-pressed="true"], :hover)) [data-floor="living"] {
-  fill: var(--sage);
+  flex: 0.7026 1 0;
 }
 
 .rooms__photos {
   position: relative;
+  flex: 1.5 1 0;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   background: var(--fog-deep);
 }
@@ -65,11 +41,32 @@
   transition-delay: 0s;
 }
 
+.rooms .plan__drawing {
+  display: block;
+}
+
+.rooms .plan__room {
+  cursor: pointer;
+}
+
+.rooms .plan__room:focus-visible {
+  outline-offset: -8px;
+}
+
+.rooms .plan:has([data-room="bedroom"]:is([aria-pressed="true"], :hover)) [data-floor="bedroom"],
+.rooms .plan:has([data-room="bath"]:is([aria-pressed="true"], :hover)) [data-floor="bath"],
+.rooms .plan:has([data-room="kitchen"]:is([aria-pressed="true"], :hover)) [data-floor="kitchen"],
+.rooms .plan:has([data-room="living"]:is([aria-pressed="true"], :hover)) [data-floor="living"] {
+  fill: var(--sage);
+}
+
 /* Without scripts, all four photographs show at once. */
 @media (scripting: none) {
   .rooms__photos {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: var(--s2);
+    background: none;
   }
 
   .rooms__photos img {
@@ -91,54 +88,30 @@
   }
 }
 
-@media (max-width: 47.99rem) and (min-height: 30.01rem) {
-  .rooms {
-    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
-    height: auto;
-    min-height: 0;
+/* On a phone the photograph runs edge to edge, with the plan under it. */
+@media (max-width: 47.99rem) and (orientation: portrait) {
+  .rooms__pair {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s5);
+    margin-top: var(--s4);
   }
 
   .rooms__photos {
     order: -1;
-    height: 38svh;
-  }
-
-  .rooms__side {
-    grid-template-rows: auto auto auto;
-    padding-block: var(--s4) var(--s5);
-  }
-
-  .rooms .title {
-    font-size: var(--name);
+    flex: none;
+    width: 100vw;
   }
 
   .rooms .plan {
-    width: min(100%, 40svh * 508 / 723);
-    height: auto;
+    flex: none;
+    width: min(100%, 44svh * 508 / 723);
   }
 }
 
-/* A phone held sideways. */
-@media (max-height: 30rem) {
-  .rooms {
-    min-height: 0;
-  }
-
-  .rooms__side {
-    gap: var(--s2);
-    padding-block: var(--s3);
-  }
-
-  .rooms .title {
-    font-size: 1.5rem;
-  }
-
+@media (max-width: 63.99rem) and (min-width: 48rem), (max-height: 30rem) {
   .rooms .plan__room {
     padding: 0.2rem 0.4rem;
-    font-size: 0.75rem;
-  }
-
-  .rooms__side .link {
-    display: none;
+    font-size: 0.8125rem;
   }
 }

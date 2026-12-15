@@ -24,7 +24,7 @@ export function initRooms() {
     ([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      setTimeout(() => chosen || show('living'), 900);
+      setTimeout(() => chosen || show('kitchen'), 900);
     },
     { threshold: 0.6 },
   );
