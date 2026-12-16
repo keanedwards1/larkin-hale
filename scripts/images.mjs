@@ -59,7 +59,7 @@ const PHOTOS = {
   linen: 'photo-1619073965341-618450edd4f0',
   knit: 'photo-1634120455427-d4db69777fdc',
   samples: 'photo-1667400104764-a5fd01a919b0',
-  bench: 'photo-1679797850019-3d0d8659a695',
+  stairs: 'photo-1724861661161-e341051aee60',
 };
 
 const LARGE = [900, 1600, 2400];
@@ -105,7 +105,7 @@ const IMAGES = [
   { photo: 'cloth', out: 'studio/cloth', crop: [0, 0.475, 0.58, 0.3625], widths: MEDIUM },
   { photo: 'desk', out: 'studio/desk', crop: [0, 0.2, 1, 0.8], widths: MEDIUM },
   { photo: 'samples', out: 'studio/samples', crop: [0, 0.24, 1, 0.62], widths: MEDIUM },
-  { photo: 'bench', out: 'studio/bench', crop: FULL, widths: MEDIUM },
+  { photo: 'stairs', out: 'studio/stairs', crop: FULL, widths: MEDIUM },
 
   { photo: 'leather', out: 'materials/leather', crop: FULL, widths: SMALL },
   { photo: 'fir', out: 'materials/fir', crop: FULL, widths: SMALL },
