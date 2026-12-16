@@ -42,6 +42,7 @@ const PHOTOS = {
   tourBath: 'photo-1770941550709-a555ac4a69b3',
   serviceKitchen: 'photo-1738168362059-44a0b8a80b39',
   serviceFurnish: 'photo-1774311237295-a65a4c1ff38a',
+  office: 'photo-1765371512971-9d4da531d004',
   plans: 'photo-1599420186946-7b6fb4e297f0',
   cloth: 'photo-1770970831074-6e88b6cc260b',
   desk: 'photo-1611269154421-4e27233ac5c7',
@@ -99,6 +100,7 @@ const IMAGES = [
   { photo: 'serviceKitchen', out: 'services/kitchen', crop: FULL, widths: MEDIUM },
   { photo: 'serviceFurnish', out: 'services/furnish', crop: FULL, widths: MEDIUM },
 
+  { photo: 'office', out: 'studio/office', crop: [0.04, 0.05, 0.86, 0.86], widths: MEDIUM },
   { photo: 'plans', out: 'studio/plans', crop: [0, 0.42, 1, 0.44], widths: LARGE },
   { photo: 'cloth', out: 'studio/cloth', crop: [0, 0.475, 0.58, 0.3625], widths: MEDIUM },
   { photo: 'desk', out: 'studio/desk', crop: [0, 0.2, 1, 0.8], widths: MEDIUM },
