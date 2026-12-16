@@ -6,7 +6,7 @@ const PANE = { width: 300, height: 372 };
 const ARMCHAIR = { x: 860, y: 900 };
 const TABLE = { x: 1230, y: 900 }; // the armchair is out of frame on a phone
 
-/** A window pane of the drawing that rests on the furniture and follows the pointer. */
+/** A window pane of the drawing that rests on the furniture and follows the pointer. Off until the switch is turned on. */
 export function initHero() {
   const hero = document.querySelector('.hero');
   if (!hero) return;
@@ -14,11 +14,13 @@ export function initHero() {
   const stage = hero.querySelector('.hero__stage');
   const sheet = hero.querySelector('.hero__sheet');
   const pane = hero.querySelector('.hero__pane');
+  const toggle = hero.querySelector('.hero__switch');
   const parked = () => (hero.clientWidth < hero.clientHeight ? TABLE : ARMCHAIR);
   const now = { ...parked(), size: 0 };
   const goal = { ...now };
   let unit = 1;
   let held = false; // true while a pointer has the pane
+  let on = false;
 
   function measure() {
     unit = stage.offsetWidth / ROOM_WIDTH;
@@ -31,6 +33,7 @@ export function initHero() {
     const height = PANE.height * unit * now.size;
     const left = now.x * unit - width / 2;
     const top = now.y * unit - height / 2;
+    pane.style.visibility = now.size < 0.02 ? 'hidden' : 'visible';
     pane.style.width = `${width}px`;
     pane.style.height = `${height}px`;
     pane.style.transform = `translate(${left}px, ${top}px)`;
@@ -50,6 +53,7 @@ export function initHero() {
   });
 
   function moveTo(event) {
+    if (!on) return;
     held = true;
     const box = stage.getBoundingClientRect();
     goal.x = (event.clientX - box.left) / unit;
@@ -59,11 +63,18 @@ export function initHero() {
 
   function ready() {
     hero.classList.add('is-ready');
-    goal.size = 1;
+    toggle.addEventListener('click', () => {
+      on = !on;
+      toggle.setAttribute('aria-checked', on);
+      goal.size = on ? 1 : 0;
+      held = false;
+      Object.assign(goal, parked());
+      start();
+    });
     measure();
     new ResizeObserver(measure).observe(stage);
     hero.addEventListener('pointermove', (event) => event.pointerType === 'mouse' && moveTo(event));
-    hero.addEventListener('click', (event) => !event.target.closest('a') && moveTo(event));
+    hero.addEventListener('click', (event) => !event.target.closest('a, button') && moveTo(event));
     hero.addEventListener('pointerleave', () => {
       held = false;
       Object.assign(goal, parked());

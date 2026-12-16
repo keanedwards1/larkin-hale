@@ -135,6 +135,61 @@
   left: var(--gutter);
 }
 
+/* Turns the pane of drawing on and off. */
+.hero__switch {
+  position: absolute;
+  right: var(--gutter);
+  bottom: max(var(--gutter), env(safe-area-inset-bottom));
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0 1.125rem;
+  background: var(--fog);
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hero.is-ready .hero__switch {
+  display: inline-flex;
+}
+
+.hero__switch::after {
+  content: "";
+  width: 2.25rem;
+  height: 1.25rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 1rem;
+  background: radial-gradient(circle, var(--ink) 0.3125rem, transparent 0.35rem) 0 50% / 1.125rem 100% no-repeat;
+  transition: background-position 240ms var(--ease), background-color 240ms linear;
+}
+
+.hero__switch[aria-checked="true"]::after {
+  background-color: var(--ink);
+  background-image: radial-gradient(circle, var(--fog) 0.3125rem, transparent 0.35rem);
+  background-position: 100% 50%;
+}
+
+/* Phones: drop the arrow so both buttons fit side by side. */
+@media (max-width: 30rem) {
+  .hero__more .button__arrow {
+    display: none;
+  }
+}
+
+/* The smallest phones: the switch sits above the link. */
+@media (max-width: 21.875rem) {
+  .hero__switch {
+    right: auto;
+    left: var(--gutter);
+    bottom: calc(max(var(--gutter), env(safe-area-inset-bottom)) + 3.5rem);
+  }
+}
+
 @media (hover: hover) {
   .hero__more:hover .button__arrow {
     transform: translateY(4px);
