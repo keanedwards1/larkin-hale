@@ -37,6 +37,24 @@
   opacity: 0.55;
 }
 
+/* Dimensions sit outside the walls, in the gap beside the photograph. */
+.plan__dims,
+.plan__key {
+  stroke-width: 1;
+  font-size: 17px;
+}
+
+.plan__dims text,
+.plan__key text {
+  fill: var(--ink-soft);
+  stroke: none;
+  text-anchor: middle;
+}
+
+.plan__fill {
+  fill: var(--ink);
+}
+
 /* Percentages are of the 508 x 723 drawing. */
 .plan__room {
   position: absolute;
@@ -64,6 +82,17 @@
 
 .plan__room--living {
   inset: 60% 0.8% 8.2% 0.8%;
+}
+
+@media (max-width: 74.99rem) {
+  .plan__dims {
+    display: none;
+  }
+
+  .plan__key {
+    stroke-width: 1.5;
+    font-size: 24px;
+  }
 }
 
 @media (max-width: 47.99rem) {
