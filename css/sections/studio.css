@@ -106,51 +106,68 @@
   position: relative;
 }
 
+/* The shoreline is drawn larger than the map, so the land fades out past its edges. */
+.map__land {
+  position: absolute;
+  top: -12%;
+  left: -13%;
+  width: 134.85%;
+  max-width: none;
+  height: 130%;
+}
+
 .map__drawing {
+  position: relative;
+  display: block;
   width: 100%;
-  /* The land runs on past the edge of the drawing. */
-  mask-image: linear-gradient(transparent, #000 14%);
   fill: none;
   stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
-.map__far {
-  fill: #26362e;
+.map__drawing text {
+  fill: var(--fog);
+  font: 500 22px var(--sans);
+  text-anchor: end;
 }
 
-.map__land {
-  fill: #2e4037;
-  stroke: var(--sage);
-  stroke-width: 1.5;
+.map__drawing .map__sea {
+  fill: var(--sage);
+  font: 400 30px var(--serif);
+  text-anchor: middle;
 }
 
 .map__bridge {
-  stroke: #e8654e;
-  stroke-width: 4;
+  stroke: var(--brass);
+  stroke-width: 3;
+}
+
+.map__towers {
+  stroke-width: 2;
+}
+
+.map__bridge text {
+  stroke: none;
+  font-size: 20px;
+  font-weight: 400;
 }
 
 .map__studio path {
   fill: var(--fog);
 }
 
-.map__studio .map__lead {
+.map__drawing .map__lead {
   fill: none;
   stroke: var(--fog);
-  stroke-width: 1.5;
-}
-
-.map__studio text {
-  fill: var(--fog);
-  font: 500 24px var(--sans);
-  text-anchor: end;
+  stroke-width: 1.25;
 }
 
 .map__dot {
-  fill: #e8654e;
+  fill: var(--brass);
 }
 
 .map__ring {
-  stroke: #e8654e;
+  stroke: var(--brass);
   stroke-width: 2.5;
   opacity: 0;
   transform: scale(0.3);
@@ -211,7 +228,9 @@
     font-size: 44px;
   }
 
-  .map__studio .map__lead {
+  .map__drawing .map__lead,
+  .map__sea,
+  .map__bridge text {
     display: none;
   }
 }
