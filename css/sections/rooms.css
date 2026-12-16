@@ -3,6 +3,34 @@
   padding-block: var(--section);
 }
 
+.rooms__head {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: var(--s3) var(--gap);
+}
+
+/* The notes share one place, so changing rooms moves nothing. */
+.rooms__notes {
+  display: grid;
+}
+
+.rooms__notes p {
+  grid-area: 1 / 1;
+  align-self: end;
+  max-width: 34rem;
+  opacity: 0;
+  visibility: hidden;
+  text-wrap: pretty;
+  transition: opacity 260ms linear, visibility 0s 260ms;
+}
+
+.rooms__notes .is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 420ms 160ms linear, visibility 0s 160ms;
+}
+
 /* Each side grows by its own shape, so the two always end level. */
 .rooms__pair {
   display: flex;
@@ -62,6 +90,10 @@
 
 /* Without scripts, all four photographs show at once. */
 @media (scripting: none) {
+  .rooms__notes {
+    display: none;
+  }
+
   .rooms__photos {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -82,7 +114,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rooms__photos img {
+  .rooms__photos img,
+  .rooms__notes p {
     transform: none;
     transition: none;
   }
@@ -90,6 +123,14 @@
 
 /* On a phone the photograph runs edge to edge, with the plan under it. */
 @media (max-width: 47.99rem) and (orientation: portrait) {
+  .rooms__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rooms__notes p {
+    align-self: start;
+  }
+
   .rooms__pair {
     flex-direction: column;
     align-items: center;

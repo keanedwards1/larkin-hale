@@ -11,11 +11,25 @@
   margin-bottom: clamp(2rem, 5vw, 4rem);
 }
 
+.materials__head p {
+  max-width: 27rem;
+  text-wrap: pretty;
+}
+
+.tiles--wall .tile__note {
+  max-width: 17rem;
+  padding-block: 0.15rem 0.25rem;
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
 .tiles--wall li {
   scroll-margin-top: var(--s4);
 }
 
-.tiles--wall li:target .tile span {
+.tiles--wall li:target .tile img + span {
   color: var(--orange);
   font-weight: 600;
 }

@@ -2,6 +2,18 @@
   padding-block: calc(var(--header) + clamp(2rem, 6vw, 5rem)) var(--section);
 }
 
+.homes__head {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: var(--s4) var(--gap);
+}
+
+.homes__intro {
+  max-width: 30rem;
+  text-wrap: pretty;
+}
+
 .homes__title {
   max-width: 12em;
 }
@@ -39,12 +51,22 @@
   color: var(--ink-soft);
 }
 
+.card__text {
+  max-width: 32rem;
+  margin-top: var(--s1);
+  text-wrap: pretty;
+}
+
 /* The third row: two homes of equal weight. */
 .card:nth-child(n + 3):nth-child(-n + 4) {
   grid-column: span 6;
 }
 
 @media (max-width: 47.99rem) {
+  .homes__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .homes__list > .card:nth-child(n) {
     grid-column: 1 / -1;
   }

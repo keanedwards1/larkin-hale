@@ -28,7 +28,7 @@ export function initMaterials() {
     tile = link;
     photo.src = link.dataset.photo;
     await photo.decode().catch(() => {});
-    name.textContent = link.textContent.trim();
+    name.textContent = link.querySelector('span').textContent;
     home.href = link.href;
     home.firstElementChild.textContent = `See ${link.dataset.home}`;
     document.documentElement.style.overflow = 'hidden';

@@ -13,7 +13,15 @@
 .footer__act {
   grid-column: 9 / -1;
   align-self: end;
-  justify-self: end;
+  display: grid;
+  justify-items: start;
+  gap: var(--s4);
+}
+
+.footer__act p {
+  max-width: 26rem;
+  color: #c9d5cd;
+  text-wrap: pretty;
 }
 
 .footer__cols {

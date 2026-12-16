@@ -1,0 +1,114 @@
+/* Running text: a comfortable measure and even gaps. */
+.prose {
+  display: grid;
+  justify-items: start;
+  gap: var(--s3);
+  max-width: 34rem;
+}
+
+.prose p {
+  text-wrap: pretty;
+}
+
+/* Three short texts side by side, each under a rule. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s6) var(--gap);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.columns > li {
+  position: relative;
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.columns p {
+  max-width: 28rem;
+  margin-top: var(--s2);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.columns__name {
+  font-size: var(--name);
+}
+
+/* The whole column is the link. */
+.columns__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.columns > li:has(.columns__link)::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 620ms var(--ease);
+}
+
+.columns > li:has(.columns__link:focus-visible)::before {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .columns > li:hover::before {
+    transform: none;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+  }
+
+  .columns p {
+    max-width: 36rem;
+  }
+}
+
+/* Homepage: who we are, and what we take on. */
+.intro {
+  row-gap: var(--s4);
+  padding-block: var(--section);
+}
+
+.intro__title {
+  grid-column: 1 / span 7;
+}
+
+.intro__text {
+  grid-column: 8 / -1;
+  align-self: end;
+}
+
+.offer {
+  padding-bottom: var(--section);
+}
+
+.offer__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+/* Studio */
+.habits {
+  padding-bottom: var(--section);
+}
+
+@media (max-width: 47.99rem) {
+  .intro__title,
+  .intro__text {
+    grid-column: 1 / -1;
+  }
+}

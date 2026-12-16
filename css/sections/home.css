@@ -49,6 +49,20 @@
   font-weight: 400;
 }
 
+.home__story {
+  row-gap: var(--s6);
+  padding-block: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2.5rem);
+}
+
+.home__story > * {
+  grid-column: span 6;
+  align-content: start;
+}
+
+.home__story .home__sub {
+  margin-bottom: var(--s1);
+}
+
 .home__shots {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -164,6 +178,7 @@
 @media (max-width: 47.99rem) {
   .home__name,
   .home__text,
+  .home__story > *,
   .home__facts > div {
     grid-column: 1 / -1;
   }

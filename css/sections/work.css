@@ -14,6 +14,22 @@
   gap: var(--s4);
 }
 
+.work__head .link {
+  flex: none;
+}
+
+.work__note {
+  flex: 1;
+  max-width: 24rem;
+  color: #c9d5cd;
+}
+
+.project__text {
+  margin-top: var(--s1);
+  color: #c9d5cd;
+  text-wrap: pretty;
+}
+
 .work__list {
   display: grid;
   gap: var(--s7) var(--gap);
@@ -160,6 +176,19 @@
 
 .is-live .project__type {
   margin: 0;
+}
+
+.is-live .project__text {
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+/* Where the screen is small, the photograph needs the room more than the notes do. */
+@media (max-width: 63.99rem), (max-height: 44rem) {
+  .work__note,
+  .is-live .project__text {
+    display: none;
+  }
 }
 
 @media (max-width: 47.99rem) {

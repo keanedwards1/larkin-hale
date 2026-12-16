@@ -2,7 +2,11 @@
   padding-block: calc(var(--header) + clamp(1.5rem, 4vw, 3.5rem)) var(--section);
 }
 
-.brief__title {
+.brief__head {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: var(--s3) var(--gap);
   margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 
@@ -166,9 +170,49 @@
   gap: var(--s2) var(--s5);
 }
 
-.brief__plain {
-  max-width: 38rem;
-  margin-top: var(--s5);
+.brief__head p {
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+/* What happens once the letter is sent. */
+.after {
+  row-gap: var(--s5);
+  align-items: center;
+  padding-bottom: var(--section);
+}
+
+.after__photo {
+  grid-column: 1 / span 6;
+}
+
+.after__photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.after__text {
+  grid-column: 8 / -1;
+}
+
+.after__list {
+  margin-block: var(--s5) var(--s4);
+}
+
+.after__list li {
+  padding-block: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.after__list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.after__list p {
+  margin-top: var(--s1);
+  color: var(--ink-soft);
+  text-wrap: pretty;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -194,7 +238,23 @@
   }
 }
 
+@media (max-width: 63.99rem) {
+  .after__photo,
+  .after__text {
+    grid-column: span 6;
+  }
+}
+
 @media (max-width: 47.99rem) {
+  .brief__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .after__photo,
+  .after__text {
+    grid-column: 1 / -1;
+  }
+
   .brief__form {
     grid-template-columns: minmax(0, 1fr);
   }
