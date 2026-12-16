@@ -42,7 +42,9 @@ const PHOTOS = {
   tourBath: 'photo-1770941550709-a555ac4a69b3',
   serviceKitchen: 'photo-1738168362059-44a0b8a80b39',
   serviceFurnish: 'photo-1774311237295-a65a4c1ff38a',
-  drawing: 'photo-1649688066810-59a394fc0fef',
+  plans: 'photo-1599420186946-7b6fb4e297f0',
+  cloth: 'photo-1770970831074-6e88b6cc260b',
+  desk: 'photo-1611269154421-4e27233ac5c7',
   samples: 'photo-1667400104764-a5fd01a919b0',
   bench: 'photo-1679797850019-3d0d8659a695',
 };
@@ -84,7 +86,9 @@ const IMAGES = [
   { photo: 'serviceKitchen', out: 'services/kitchen', crop: FULL, widths: MEDIUM },
   { photo: 'serviceFurnish', out: 'services/furnish', crop: FULL, widths: MEDIUM },
 
-  { photo: 'drawing', out: 'studio/drawing', crop: [0.26, 0.4, 0.74, 0.44], widths: MEDIUM },
+  { photo: 'plans', out: 'studio/plans', crop: [0, 0.42, 1, 0.44], widths: LARGE },
+  { photo: 'cloth', out: 'studio/cloth', crop: [0, 0.475, 0.58, 0.3625], widths: MEDIUM },
+  { photo: 'desk', out: 'studio/desk', crop: [0, 0.2, 1, 0.8], widths: MEDIUM },
   { photo: 'samples', out: 'studio/samples', crop: [0, 0.24, 1, 0.62], widths: MEDIUM },
   { photo: 'bench', out: 'studio/bench', crop: FULL, widths: MEDIUM },
 ];
