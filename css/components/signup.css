@@ -1,0 +1,110 @@
+/* The email signup. A small card that leaves the page usable behind it. */
+.signup {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 20;
+  width: min(24rem, 100vw - 2 * var(--gutter));
+  max-height: calc(100dvh - 2 * var(--gutter));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--fog);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 4rem rgb(16 24 20 / 0.32);
+}
+
+.signup[hidden] {
+  display: none;
+}
+
+.signup__photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.signup__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  background: var(--fog);
+}
+
+.signup__close svg {
+  width: 1.125rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+}
+
+.signup__close:hover {
+  color: var(--orange);
+}
+
+.signup__close:focus-visible {
+  outline-offset: -4px;
+}
+
+.signup__text {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s4);
+}
+
+.signup__title {
+  font-size: 1.75rem;
+}
+
+.signup__form {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s1);
+}
+
+.signup.is-done .signup__form,
+.signup__done:empty {
+  display: none;
+}
+
+.signup__done {
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signup {
+    transition:
+      translate 620ms var(--ease),
+      opacity 320ms linear;
+  }
+
+  @starting-style {
+    .signup {
+      translate: 0 2rem;
+      opacity: 0;
+    }
+  }
+}
+
+/* Phones: a short sheet along the bottom edge, without the photograph. */
+@media (max-width: 39.99rem), (max-height: 40rem) {
+  .signup__photo {
+    display: none;
+  }
+
+  .signup__title {
+    padding-right: 2.5rem;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .signup {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

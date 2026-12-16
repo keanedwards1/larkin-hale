@@ -44,6 +44,15 @@
   font-size: clamp(2.25rem, 1.2rem + 2.8vw, 4rem);
 }
 
+.service__name a {
+  background: linear-gradient(currentcolor, currentcolor) left bottom / 0 1px no-repeat;
+  transition: background-size 420ms var(--ease);
+}
+
+.service__name a:hover {
+  background-size: 100% 1px;
+}
+
 .service__lead {
   max-width: 26rem;
   margin-top: var(--s3);

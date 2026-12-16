@@ -2,11 +2,13 @@ import { initFooter } from './modules/footer.js';
 import { initHeader } from './modules/header.js';
 import { initMenu } from './modules/menu.js';
 import { initNav } from './modules/nav.js';
+import { initSignup } from './modules/signup.js';
 
 initHeader();
 initNav();
 initMenu();
 initFooter();
+initSignup();
 
 /* Parts that only some pages have. Each file loads where its element exists. */
 const PARTS = {

@@ -1,0 +1,255 @@
+/* One service: what it is, what you get, how long it takes. */
+.offer {
+  padding-top: calc(var(--header) + clamp(1.5rem, 4vw, 3.5rem));
+}
+
+.offer__head {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: var(--s4) clamp(1.5rem, 5vw, 5rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.offer__title {
+  font-size: clamp(3rem, 1.2rem + 6vw, 7rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.offer__intro {
+  display: grid;
+  justify-items: start;
+  gap: var(--s4);
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+.offer__photo {
+  height: clamp(20rem, 78svh, 54rem);
+}
+
+.offer__facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  padding-block: var(--s5);
+}
+
+.offer__facts dt {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.offer__facts dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.offer__get {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--s6) clamp(2rem, 8vw, 8rem);
+  padding-block: clamp(3rem, 6vw, 6rem) var(--section);
+}
+
+.offer__side {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--s5);
+}
+
+.offer__side .photo img {
+  position: absolute;
+  inset: 0;
+}
+
+.offer__list li {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: baseline;
+  gap: var(--s1) var(--gap);
+  padding-block: clamp(1.25rem, 2.4vw, 2.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.offer__list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.offer__name {
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.offer__list p {
+  text-wrap: pretty;
+}
+
+/* Each step is as wide as the time it takes. */
+.plan-bar {
+  padding-block: var(--section);
+}
+
+.plan-bar__list {
+  display: flex;
+  gap: 4px;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.span {
+  flex: var(--n) 1 0;
+  min-width: 11rem;
+}
+
+.span__time {
+  display: flex;
+  align-items: center;
+  min-height: 4.5rem;
+  margin-bottom: var(--s4);
+  padding-inline: var(--s3);
+  background: var(--sage);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.span:nth-child(2) .span__time {
+  background: #c4d1c8;
+}
+
+.span:nth-child(3) .span__time {
+  background: #dbe3dd;
+}
+
+.span:nth-child(4) .span__time {
+  background: var(--fog);
+}
+
+.span__name {
+  margin-bottom: var(--s1);
+  font-size: var(--name);
+}
+
+.span p {
+  max-width: 24rem;
+  padding-right: var(--s4);
+  color: #c9d5cd;
+  text-wrap: pretty;
+}
+
+.examples {
+  padding-block: var(--section);
+}
+
+.examples__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s5) var(--gap);
+  margin-top: var(--s5);
+}
+
+.example,
+.example > * {
+  display: block;
+}
+
+.example .photo {
+  aspect-ratio: 3 / 2;
+}
+
+.example__name {
+  margin-top: var(--s3);
+  font-family: var(--serif);
+  font-size: var(--name);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.example__note {
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .span__time {
+      animation: fill linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+  }
+}
+
+@keyframes fill {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .plan-bar__list {
+    display: grid;
+    gap: var(--s5);
+  }
+
+  .span {
+    min-width: 0;
+  }
+
+  .span__time {
+    width: max(6rem, calc(var(--n) * 10%));
+    min-height: 3rem;
+    margin-bottom: var(--s3);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .offer__head,
+  .offer__get,
+  .examples__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer__photo {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .offer__facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .offer__facts > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s4);
+    padding-block: var(--s2);
+    border-top: 1px solid var(--line);
+  }
+
+  .offer__facts dt {
+    flex: none;
+  }
+
+  .offer__facts dd {
+    font-size: 1.125rem;
+    text-align: right;
+  }
+
+  .offer__side .photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .offer__list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .offer__intro .button {
+    width: 100%;
+  }
+}

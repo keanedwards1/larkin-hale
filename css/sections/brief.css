@@ -113,24 +113,6 @@
   gap: var(--s4);
 }
 
-.field {
-  display: grid;
-  gap: 0.35rem;
-  font-weight: 500;
-}
-
-.field input {
-  width: 100%;
-  min-height: 3rem;
-  padding-inline: 0.75rem;
-  border: 1px solid var(--ink-soft);
-  border-radius: 0;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 400;
-}
-
 .brief__letter {
   display: grid;
   align-content: space-between;

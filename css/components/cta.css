@@ -1,0 +1,56 @@
+/* A photograph and one clear thing to do next. It runs into the footer below. */
+.cta {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  min-height: min(44rem, 86svh);
+}
+
+.cta .photo img {
+  position: absolute;
+  inset: 0;
+}
+
+.cta__text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--s4);
+  padding: var(--section) var(--gutter) var(--section) clamp(1.5rem, 5vw, 5rem);
+}
+
+.cta__text p {
+  max-width: 30rem;
+  color: #c9d5cd;
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+.cta__act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s5);
+  margin-top: var(--s2);
+}
+
+@media (max-width: 63.99rem) {
+  .cta {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .cta .photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .cta__text {
+    padding: var(--s7) var(--gutter);
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .cta__act,
+  .cta__act .button {
+    width: 100%;
+  }
+}

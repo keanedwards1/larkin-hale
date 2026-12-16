@@ -12,6 +12,11 @@
   font-size: var(--title);
 }
 
+/* Words that stay on one line. */
+.whole {
+  white-space: nowrap;
+}
+
 .on-dark {
   --focus: #fff;
   background: var(--eucalyptus);

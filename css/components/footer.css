@@ -33,12 +33,12 @@
   border-top: 1px solid var(--line-dark);
 }
 
-/* The contact page already asks. */
-body:has(.brief) .footer__lead {
+/* Pages that already ask. */
+body:has(.brief, .cta) .footer__lead {
   display: none;
 }
 
-body:has(.brief) .footer__cols {
+body:has(.brief, .cta) .footer__cols {
   margin-top: 0;
 }
 

@@ -24,6 +24,9 @@
   <link rel="stylesheet" href="/css/components/mega.css">
   <link rel="stylesheet" href="/css/components/menu.css">
   <link rel="stylesheet" href="/css/components/footer.css">
+  <link rel="stylesheet" href="/css/components/field.css">
+  <link rel="stylesheet" href="/css/components/cta.css">
+  <link rel="stylesheet" href="/css/components/signup.css">
   <script type="module" src="/js/main.js"></script>
   <!-- /partial:head -->
   <link rel="stylesheet" href="/css/components/tile.css">
@@ -76,17 +79,17 @@
             </button>
             <div class="mega wrap" id="mega-services">
               <ul class="mega__cards">
-                <li><a class="mega__card" href="/services#whole-homes">
+                <li><a class="mega__card" href="/services/whole-homes">
                   <span class="photo"><img src="/assets/images/work/millvalley-kitchen-1600.webp" srcset="/assets/images/work/millvalley-kitchen-900.webp 900w, /assets/images/work/millvalley-kitchen-1600.webp 1600w, /assets/images/work/millvalley-kitchen-2400.webp 2400w" sizes="31vw" width="900" height="600" alt="" loading="lazy" decoding="async"></span>
                   <span class="mega__name">Whole homes</span>
                   <span class="mega__type">Every room, from plans to lamps</span>
                 </a></li>
-                <li><a class="mega__card" href="/services#kitchens-and-baths">
+                <li><a class="mega__card" href="/services/kitchens-and-baths">
                   <span class="photo"><img src="/assets/images/services/kitchen-1200.webp" srcset="/assets/images/services/kitchen-640.webp 640w, /assets/images/services/kitchen-1200.webp 1200w, /assets/images/services/kitchen-1800.webp 1800w" sizes="31vw" width="900" height="600" alt="" loading="lazy" decoding="async"></span>
                   <span class="mega__name">Kitchens and baths</span>
                   <span class="mega__type">Layout, cabinets, stone</span>
                 </a></li>
-                <li><a class="mega__card" href="/services#furnishing">
+                <li><a class="mega__card" href="/services/furnishing">
                   <span class="photo"><img src="/assets/images/services/furnish-1200.webp" srcset="/assets/images/services/furnish-640.webp 640w, /assets/images/services/furnish-1200.webp 1200w, /assets/images/services/furnish-1800.webp 1800w" sizes="31vw" width="900" height="600" alt="" loading="lazy" decoding="async"></span>
                   <span class="mega__name">Furnishing</span>
                   <span class="mega__type">Furniture, rugs, lamps</span>
@@ -160,9 +163,9 @@
           <details class="menu__group" name="menu">
             <summary>Services <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17"/><path d="M10 3V17"/></svg></summary>
             <ul class="menu__sub">
-              <li><a href="/services#whole-homes">Whole homes</a></li>
-              <li><a href="/services#kitchens-and-baths">Kitchens and baths</a></li>
-              <li><a href="/services#furnishing">Furnishing</a></li>
+              <li><a href="/services/whole-homes">Whole homes</a></li>
+              <li><a href="/services/kitchens-and-baths">Kitchens and baths</a></li>
+              <li><a href="/services/furnishing">Furnishing</a></li>
             </ul>
           </details>
         <a class="menu__link" href="/studio">Studio</a>
@@ -264,6 +267,7 @@
         <div>
           <address><a class="link" href="mailto:hello@larkinhale.example"><span>hello@larkinhale.example</span></a></address>
           <p>Mission District, San Francisco<br>Visits by appointment</p>
+          <button class="link" type="button" data-signup><span>Get our monthly email</span></button>
         </div>
         <nav aria-label="Footer">
           <ul class="footer__nav">
@@ -281,9 +285,9 @@
             <li>
               <a class="link footer__head" href="/services"><span>Services</span></a>
               <ul>
-                <li><a class="link link--quiet" href="/services#whole-homes"><span>Whole homes</span></a></li>
-                <li><a class="link link--quiet" href="/services#kitchens-and-baths"><span>Kitchens and baths</span></a></li>
-                <li><a class="link link--quiet" href="/services#furnishing"><span>Furnishing</span></a></li>
+                <li><a class="link link--quiet" href="/services/whole-homes"><span>Whole homes</span></a></li>
+                <li><a class="link link--quiet" href="/services/kitchens-and-baths"><span>Kitchens and baths</span></a></li>
+                <li><a class="link link--quiet" href="/services/furnishing"><span>Furnishing</span></a></li>
               </ul>
             </li>
             <li>
@@ -304,6 +308,25 @@
       <p>Larkin Hale is a made-up studio. This is a sample site.</p>
     </div>
   </footer>
+
+  <div class="signup" role="dialog" aria-labelledby="signup-title" hidden>
+    <img class="signup__photo" src="/assets/images/tour/living-640.webp" srcset="/assets/images/tour/living-640.webp 640w, /assets/images/tour/living-1200.webp 1200w" sizes="24rem" width="1800" height="1200" alt="" loading="lazy" decoding="async">
+    <button class="signup__close" type="button" aria-label="Close">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 16 16M16 4 4 16"/></svg>
+    </button>
+    <div class="signup__text">
+      <h2 class="signup__title" id="signup-title">One finished home a month</h2>
+      <p>Photos, floor plans and a full materials list from a San Francisco or Marin project, sent on the first Tuesday of each month.</p>
+      <form class="signup__form">
+        <label class="field"><span>Email</span> <input type="email" name="email" autocomplete="email" required></label>
+        <button class="button" type="submit">
+          Sign up
+          <svg class="button__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
+        </button>
+      </form>
+      <p class="signup__done" role="status"></p>
+    </div>
+  </div>
   <!-- /partial:footer -->
 </body>
 </html>

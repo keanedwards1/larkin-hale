@@ -21,7 +21,8 @@ Opening a file directly won't work, because paths start at the site root. VS Cod
 | `/` | `index.html` |
 | `/work` | `work/index.html` |
 | `/work/mill-valley` and five more homes | `work/*.html` |
-| `/services` | `services.html` |
+| `/services` | `services/index.html` |
+| `/services/whole-homes` and two more services | `services/*.html` |
 | `/studio` | `studio.html` |
 | `/materials` | `materials.html` |
 | `/contact` | `contact.html` |
@@ -71,5 +72,6 @@ Three things depend on exact positions:
 ## Before a real launch
 
 - Replace the stand-in photographs, the project stories, the studio name and `hello@larkinhale.example`.
+- Connect the email signup to a mailing list in `js/modules/signup.js`, and update `privacy.html` to match. Until then it sends nothing and says so.
 - Remove `noindex` from `partials/head.html` and `X-Robots-Tag` from `vercel.json`, then run `node scripts/sync.mjs`.
 - Give each `og:image` a full address, starting with `https://`, and add a `sitemap.xml`.

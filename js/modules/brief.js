@@ -7,6 +7,12 @@ export function initBrief() {
   const copy = form.querySelector('.brief__copy');
   let last = [];
 
+  // A link such as /contact?rooms=kitchen,bath arrives with those rooms chosen.
+  const asked = new URLSearchParams(window.location.search).get('rooms')?.split(',') ?? [];
+  for (const box of form.querySelectorAll('[name="room"]')) {
+    if (asked.includes('all') || asked.includes(box.value.split(' ')[0])) box.checked = true;
+  }
+
   /** The letter as a list of parts. Parts that came from a choice are marked. */
   function letter() {
     const data = new FormData(form);
