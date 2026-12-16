@@ -1,6 +1,6 @@
 import { clamp, prefersReducedMotion } from './motion.js';
 
-const REST = 35; // how much of the drawing stays in view once the page has opened
+const REST = 67; // the line stops on the right third, so the room is there to be uncovered
 const TAP = 6; // pixels a pointer may wander and still count as a tap
 
 /**
@@ -72,5 +72,5 @@ export function initCompare() {
 
   // The page opens on the drawing, and the room fills in across it once.
   set(100);
-  setTimeout(() => touched || set(REST, 1600), 450);
+  setTimeout(() => touched || set(REST, 1200), 450);
 }
