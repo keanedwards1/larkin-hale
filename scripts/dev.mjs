@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = /^(assets|css|js|work)(\/|$)|^[^/.][^/]*\.html$/;
+const SITE = /^(assets|css|js|services|work)(\/|$)|^[^/.][^/]*\.html$/;
 const RELOAD = '/__reload';
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
