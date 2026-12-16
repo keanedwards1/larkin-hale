@@ -1,6 +1,6 @@
 import { clamp, prefersReducedMotion } from './motion.js';
 
-const REST = 74; // leaves a strip of the drawing in view, so the line asks to be moved
+const REST = 35; // how much of the drawing stays in view once the page has opened
 const TAP = 6; // pixels a pointer may wander and still count as a tap
 
 /**
@@ -19,7 +19,7 @@ export function initCompare() {
     frame.style.setProperty('--glide', `${glide}ms`);
     frame.style.setProperty('--at', `${value}%`);
     input.value = String(value);
-    input.setAttribute('aria-valuetext', `${Math.round(value)}% finished room`);
+    input.setAttribute('aria-valuetext', `${Math.round(100 - value)}% finished room`);
   }
 
   /** Where the pointer is across the frame, from 0 to 100. */
@@ -71,6 +71,6 @@ export function initCompare() {
   }
 
   // The page opens on the drawing, and the room fills in across it once.
-  set(0);
+  set(100);
   setTimeout(() => touched || set(REST, 1600), 450);
 }

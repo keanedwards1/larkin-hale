@@ -1,7 +1,7 @@
 /*
-  The drawing and the finished room share one frame. The line between them moves.
-  The sheet slides right by --at and the drawing inside it slides back by the same
-  amount, so the drawing stays still while its left edge moves. These are only
+  Before and after: the drawing on the left of the line, the finished room on the right.
+  The sheet slides left and the drawing inside it slides back by the same amount, so
+  the drawing stays still while its right edge moves. These are only
   transforms, so the browser never repaints either picture.
 */
 .compare__frame {
@@ -38,11 +38,28 @@
 
 .compare__sheet {
   overflow: hidden;
-  transform: translateX(var(--at));
+  transform: translateX(calc(var(--at) - 100%));
 }
 
 .compare__drawing {
-  transform: translateX(calc(-1 * var(--at)));
+  transform: translateX(calc(100% - var(--at)));
+}
+
+.compare__label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0.4rem 0.85rem;
+  background: var(--ink);
+  color: var(--fog);
+  font-size: var(--text-small);
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.compare__label--after {
+  right: 0;
+  left: auto;
 }
 
 /* Ink, the weight of the drawing's own lines. */
@@ -111,6 +128,11 @@
 }
 
 @media (scripting: none) {
+  .compare__frame {
+    --at: 35%;
+    cursor: auto;
+  }
+
   .compare__input,
   .compare__line {
     display: none;

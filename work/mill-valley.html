@@ -39,7 +39,7 @@
     <div class="header__sheet"></div>
     <div class="wrap header__bar">
       <a class="wordmark" href="/" aria-label="Larkin Hale, home">
-        <svg class="wordmark__mark" viewBox="1 3 38 26" aria-hidden="true"><path fill-rule="evenodd" d="M1.5 12.6 8.6 9.4C10 5.6 13 3.6 16.3 3.6C20 3.6 22.2 5.9 23.8 9C26.6 14.6 31 20.6 38.5 27.4L27 26.2C25.4 27.7 23 28.5 20.2 28.5C13.4 28.5 8.6 23.2 8.6 16.4V13.4ZM15.4 13C14.6 19.6 19.4 24.8 29 24.2C22.2 22.2 17.4 18.8 15.4 13Z"/></svg>
+        <svg class="wordmark__mark" viewBox="1 3 38 26" aria-hidden="true"><path fill-rule="evenodd" d="M38.5 12.6 31.4 9.4C30 5.6 27 3.6 23.7 3.6C20 3.6 17.8 5.9 16.2 9C13.4 14.6 9 20.6 1.5 27.4L13 26.2C14.6 27.7 17 28.5 19.8 28.5C26.6 28.5 31.4 23.2 31.4 16.4V13.4ZM24.6 13C25.4 19.6 20.6 24.8 11 24.2C17.8 22.2 22.6 18.8 24.6 13Z"/></svg>
         Larkin Hale
       </a>
       <nav class="nav" aria-label="Main">
@@ -139,7 +139,7 @@
     <div class="menu__inner wrap">
       <div class="menu__bar">
         <a class="wordmark" href="/" aria-label="Larkin Hale, home">
-          <svg class="wordmark__mark" viewBox="1 3 38 26" aria-hidden="true"><path fill-rule="evenodd" d="M1.5 12.6 8.6 9.4C10 5.6 13 3.6 16.3 3.6C20 3.6 22.2 5.9 23.8 9C26.6 14.6 31 20.6 38.5 27.4L27 26.2C25.4 27.7 23 28.5 20.2 28.5C13.4 28.5 8.6 23.2 8.6 16.4V13.4ZM15.4 13C14.6 19.6 19.4 24.8 29 24.2C22.2 22.2 17.4 18.8 15.4 13Z"/></svg>
+          <svg class="wordmark__mark" viewBox="1 3 38 26" aria-hidden="true"><path fill-rule="evenodd" d="M38.5 12.6 31.4 9.4C30 5.6 27 3.6 23.7 3.6C20 3.6 17.8 5.9 16.2 9C13.4 14.6 9 20.6 1.5 27.4L13 26.2C14.6 27.7 17 28.5 19.8 28.5C26.6 28.5 31.4 23.2 31.4 16.4V13.4ZM24.6 13C25.4 19.6 20.6 24.8 11 24.2C17.8 22.2 22.6 18.8 24.6 13Z"/></svg>
           Larkin Hale
         </a>
         <button class="menu-toggle menu-toggle--close" type="button" aria-label="Close menu">
@@ -195,10 +195,11 @@
             <source type="image/avif" srcset="/assets/images/work/millvalley-900.avif 900w, /assets/images/work/millvalley-1600.avif 1600w, /assets/images/work/millvalley-2400.avif 2400w" sizes="94vw">
             <img src="/assets/images/work/millvalley-1600.webp" srcset="/assets/images/work/millvalley-900.webp 900w, /assets/images/work/millvalley-1600.webp 1600w, /assets/images/work/millvalley-2400.webp 2400w" sizes="94vw" width="2400" height="1601" alt="A living room with floor-to-ceiling windows on three sides, a black fireplace and a large green and white painting" fetchpriority="high" decoding="async">
           </picture>
+          <span class="compare__label compare__label--after" aria-hidden="true">After</span>
           <div class="compare__sheet">
-            <div class="compare__drawing"><img src="/assets/drawings/mill-valley.svg" width="1600" height="1067" alt="" decoding="async"></div>
+            <div class="compare__drawing"><img src="/assets/drawings/mill-valley.svg" width="1600" height="1067" alt="" decoding="async"><span class="compare__label" aria-hidden="true">Before</span></div>
           </div>
-          <input class="compare__input" type="range" min="0" max="100" value="100" aria-label="Slide between the drawing and the room">
+          <input class="compare__input" type="range" min="0" max="100" value="0" aria-label="Slide between the drawing before and the room after">
           <div class="compare__line" aria-hidden="true"><span class="compare__handle"><svg viewBox="0 0 32 32"><path d="M13 10 7 16l6 6M19 10l6 6-6 6"/></svg></span></div>
         </div>
       </div>
@@ -239,8 +240,9 @@
       <section class="home__materials wrap" aria-labelledby="materials-title">
         <h2 class="home__sub" id="materials-title">What it&rsquo;s made of</h2>
         <ul class="tiles">
-          <li><a class="tile" href="/materials#fir"><img src="/assets/images/swatches/fir.webp" width="480" height="480" alt="" loading="lazy" decoding="async"> <span>Fir</span></a></li>
-          <li><a class="tile" href="/materials#slate"><img src="/assets/images/swatches/slate.webp" width="480" height="480" alt="" loading="lazy" decoding="async"> <span>Slate</span></a></li>
+          <li><a class="tile" href="/materials#fir"><picture><source type="image/avif" srcset="/assets/images/materials/fir-640.avif 640w, /assets/images/materials/fir-1200.avif 1200w" sizes="(min-width: 48rem) 31vw, 46vw"><img src="/assets/images/materials/fir-640.webp" srcset="/assets/images/materials/fir-640.webp 640w, /assets/images/materials/fir-1200.webp 1200w" sizes="(min-width: 48rem) 31vw, 46vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></picture> <span class="tile__name">Fir</span> <span class="tile__note">The window frames and the kitchen</span></a></li>
+          <li><a class="tile" href="/materials#slate"><picture><source type="image/avif" srcset="/assets/images/materials/slate-640.avif 640w, /assets/images/materials/slate-1200.avif 1200w" sizes="(min-width: 48rem) 31vw, 46vw"><img src="/assets/images/materials/slate-640.webp" srcset="/assets/images/materials/slate-640.webp 640w, /assets/images/materials/slate-1200.webp 1200w" sizes="(min-width: 48rem) 31vw, 46vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></picture> <span class="tile__name">Slate</span> <span class="tile__note">The floor, right through the house</span></a></li>
+          <li><a class="tile" href="/materials#walnut"><picture><source type="image/avif" srcset="/assets/images/materials/walnut-640.avif 640w, /assets/images/materials/walnut-1200.avif 1200w" sizes="(min-width: 48rem) 31vw, 46vw"><img src="/assets/images/materials/walnut-640.webp" srcset="/assets/images/materials/walnut-640.webp 640w, /assets/images/materials/walnut-1200.webp 1200w" sizes="(min-width: 48rem) 31vw, 46vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></picture> <span class="tile__name">Walnut</span> <span class="tile__note">The low table by the fire</span></a></li>
         </ul>
       </section>
 
