@@ -47,13 +47,11 @@
   white-space: nowrap;
 }
 
-/* A bay window seen from above. */
+/* A lark, for Larkin. */
 .wordmark__mark {
-  width: 1.75rem;
-  height: 0.875rem;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 2;
+  width: 2.1rem;
+  height: 1.4375rem;
+  fill: currentcolor;
 }
 
 .menu-toggle {
