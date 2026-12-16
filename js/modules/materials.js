@@ -4,8 +4,8 @@ const OPEN = { duration: 1100, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: '
 const CLOSE = { ...OPEN, duration: 700 };
 
 /**
- * Each sample is a square cut from a photograph of a room. Choosing one lays the whole
- * photograph over it at the same scale, then pulls back until the room fits the window.
+ * Each sample is a close-up of a material. Choosing one opens a room it was used in,
+ * growing out of the sample until it fills the window.
  * Without scripts a sample is a link to the home it belongs to.
  */
 export function initMaterials() {
@@ -28,13 +28,15 @@ export function initMaterials() {
     tile = link;
     photo.src = link.dataset.photo;
     await photo.decode().catch(() => {});
-    name.textContent = link.querySelector('span').textContent;
+    name.textContent = link.querySelector('.tile__name').textContent;
     home.href = link.href;
     home.firstElementChild.textContent = `See ${link.dataset.home}`;
     document.documentElement.style.overflow = 'hidden';
     zoom.showModal();
     fit();
-    if (!prefersReducedMotion()) photo.animate([startFrame(), { transform: 'none', clipPath: 'inset(0)' }], OPEN);
+    if (prefersReducedMotion()) return;
+    photo.animate([startFrame(), { transform: 'none', clipPath: 'inset(0px 0px)' }], OPEN);
+    photo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
   }
 
   /** The largest the whole photograph can be, centred in the stage. */
@@ -47,24 +49,24 @@ export function initMaterials() {
     photo.style.top = `${(stage.clientHeight - height * scale) / 2}px`;
   }
 
-  /** The photograph scaled and cut so that only the sample shows, exactly over its tile. */
+  /** The room scaled down and cropped so that it sits exactly over its sample. */
   function startFrame() {
-    const [left, top, width, height] = tile.dataset.cut.split(' ').map(Number);
-    const from = tile.querySelector('img').getBoundingClientRect();
+    const from = tile.querySelector('img').parentElement.getBoundingClientRect();
     const w = photo.offsetWidth;
     const h = photo.offsetHeight;
-    const scale = from.width / (width * w);
-    const x = from.left - stage.getBoundingClientRect().left - photo.offsetLeft - left * w * scale;
-    const y = from.top - stage.getBoundingClientRect().top - photo.offsetTop - top * h * scale;
-    const cut = [top, 1 - left - width, 1 - top - height, left].map((part) => `${(part * 100).toFixed(3)}%`).join(' ');
-    return { transform: `translate(${x}px, ${y}px) scale(${scale})`, clipPath: `inset(${cut})` };
+    const scale = Math.max(from.width / w, from.height / h);
+    const cropX = (w - from.width / scale) / 2;
+    const cropY = (h - from.height / scale) / 2;
+    const x = from.left - stage.getBoundingClientRect().left - photo.offsetLeft - cropX * scale;
+    const y = from.top - stage.getBoundingClientRect().top - photo.offsetTop - cropY * scale;
+    return { transform: `translate(${x}px, ${y}px) scale(${scale})`, clipPath: `inset(${cropY}px ${cropX}px)` };
   }
 
   async function close() {
     if (!zoom.open || zoom.classList.contains('is-closing')) return;
     if (!prefersReducedMotion()) {
       zoom.classList.add('is-closing');
-      await photo.animate([{ transform: 'none', clipPath: 'inset(0)' }, startFrame()], CLOSE).finished;
+      await photo.animate([{ transform: 'none', clipPath: 'inset(0px 0px)' }, startFrame()], CLOSE).finished;
     }
     zoom.classList.remove('is-closing');
     zoom.close();

@@ -45,12 +45,25 @@ const PHOTOS = {
   plans: 'photo-1599420186946-7b6fb4e297f0',
   cloth: 'photo-1770970831074-6e88b6cc260b',
   desk: 'photo-1611269154421-4e27233ac5c7',
+  leather: 'photo-1778882996728-952ed23dc6f4',
+  fir: 'photo-1571205086863-9d186c5cb8fb',
+  slate: 'photo-1601971988253-cdb59d718f9d',
+  walnut: 'photo-1736506159893-22cca29b8018',
+  boucle: 'photo-1686510347470-0e36eb055a30',
+  wool: 'photo-1532526674046-5b3f6d7d2ab1',
+  oak: 'photo-1625496235025-d783abf061c8',
+  weaving: 'photo-1643766882273-335aae5a9309',
+  velvet: 'photo-1599568723850-14196ee0f991',
+  travertine: 'photo-1780253460324-9d49f88c74fc',
+  linen: 'photo-1619073965341-618450edd4f0',
+  knit: 'photo-1634120455427-d4db69777fdc',
   samples: 'photo-1667400104764-a5fd01a919b0',
   bench: 'photo-1679797850019-3d0d8659a695',
 };
 
 const LARGE = [900, 1600, 2400];
 const MEDIUM = [640, 1200, 1800];
+const SMALL = [640, 1200];
 
 const IMAGES = [
   { photo: 'hero', out: 'hero/hero', crop: FULL, widths: [1280, 1920, 2880] },
@@ -91,27 +104,19 @@ const IMAGES = [
   { photo: 'desk', out: 'studio/desk', crop: [0, 0.2, 1, 0.8], widths: MEDIUM },
   { photo: 'samples', out: 'studio/samples', crop: [0, 0.24, 1, 0.62], widths: MEDIUM },
   { photo: 'bench', out: 'studio/bench', crop: FULL, widths: MEDIUM },
-];
 
-/* Squares cut from the finished images above: [left, top, side], the side as a fraction of the width. */
-const SWATCHES = [
-  { image: 'rooms/living', out: 'boucle', cut: [0.1, 0.4, 0.06] },
-  { image: 'rooms/living', out: 'ash', cut: [0.452, 0.63, 0.08] },
-  { image: 'rooms/kitchen', out: 'white-oak', cut: [0.278, 0.37, 0.08] },
-  { image: 'rooms/bedroom', out: 'ticking', cut: [0.1, 0.39, 0.11] },
-  { image: 'rooms/bedroom', out: 'oak', cut: [0.84, 0.47, 0.12] },
-  { image: 'rooms/bath', out: 'travertine', cut: [0.1, 0.34, 0.12] },
-  { image: 'rooms/bath', out: 'walnut', cut: [0.68, 0.69, 0.06] },
-  { image: 'rooms/basin', out: 'quartzite', cut: [0.3, 0.7, 0.08] },
-  { image: 'work/bernal', out: 'leather', cut: [0.79, 0.73, 0.07] },
-  { image: 'work/bernal', out: 'wool', cut: [0.485, 0.85, 0.05] },
-  { image: 'work/bernal-window', out: 'velvet', cut: [0.53, 0.775, 0.1] },
-  { image: 'work/pointreyes', out: 'knit', cut: [0.83, 0.76, 0.09] },
-  { image: 'work/millvalley', out: 'slate', cut: [0.115, 0.865, 0.04] },
-  { image: 'work/millvalley-kitchen', out: 'fir', cut: [0.7, 0.32, 0.05] },
-  { image: 'work/stfrancis-table', out: 'weaving', cut: [0.03, 0.41, 0.07] },
-  { image: 'services/kitchen', out: 'terrazzo', cut: [0.215, 0.59, 0.12] },
-  { image: 'services/kitchen', out: 'herringbone', cut: [0.36, 0.8, 0.22] },
+  { photo: 'leather', out: 'materials/leather', crop: FULL, widths: SMALL },
+  { photo: 'fir', out: 'materials/fir', crop: FULL, widths: SMALL },
+  { photo: 'slate', out: 'materials/slate', crop: FULL, widths: SMALL },
+  { photo: 'walnut', out: 'materials/walnut', crop: FULL, widths: SMALL },
+  { photo: 'boucle', out: 'materials/boucle', crop: FULL, widths: SMALL },
+  { photo: 'wool', out: 'materials/wool', crop: FULL, widths: SMALL },
+  { photo: 'oak', out: 'materials/oak', crop: FULL, widths: SMALL },
+  { photo: 'weaving', out: 'materials/weaving', crop: FULL, widths: SMALL },
+  { photo: 'velvet', out: 'materials/velvet', crop: FULL, widths: SMALL },
+  { photo: 'travertine', out: 'materials/travertine', crop: FULL, widths: SMALL },
+  { photo: 'linen', out: 'materials/linen', crop: FULL, widths: SMALL },
+  { photo: 'knit', out: 'materials/knit', crop: FULL, widths: SMALL },
 ];
 
 const originals = new Map();
@@ -153,14 +158,4 @@ for (const { photo, out, crop, widths } of IMAGES) {
     const base = join(ROOT, `${out}-${width}`);
     if (missing(base)) await writePair((await cropped(photo, crop)).resize({ width }), base, { avif: 58, webp: 78 });
   }
-}
-
-for (const { image, out, cut } of SWATCHES) {
-  const file = join(ROOT, 'swatches', `${out}.webp`);
-  if (!FORCE && existsSync(file)) continue;
-  const { photo, crop } = IMAGES.find((item) => item.out === image);
-  const { width, height } = await (await original(photo)).metadata();
-  const side = cut[2] * crop[2];
-  const square = [crop[0] + cut[0] * crop[2], crop[1] + cut[1] * crop[3], side, (side * width) / height];
-  await write((await cropped(photo, square)).resize(480, 480).webp({ quality: 80 }), file);
 }

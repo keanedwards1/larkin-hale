@@ -16,25 +16,15 @@
   text-wrap: pretty;
 }
 
-.tiles--wall .tile__note {
-  max-width: 17rem;
-  padding-block: 0.15rem 0.25rem;
-  color: var(--ink-soft);
-  font-size: var(--text-small);
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-
 .tiles--wall li {
   scroll-margin-top: var(--s4);
 }
 
-.tiles--wall li:target .tile img + span {
+.tiles--wall li:target .tile__name {
   color: var(--orange);
-  font-weight: 600;
 }
 
-/* The sample pulls back until the whole room is in view. */
+/* The room opens out of the sample until it fills the window. */
 .zoom {
   width: 100%;
   max-width: none;

@@ -1,39 +1,72 @@
-/* A material sample with its name. */
+/* A close-up of a material, with its name and where it is used. */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--s5) var(--gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s6) var(--gap);
 }
 
 .tile {
   display: block;
+}
+
+.tile picture {
+  display: block;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  background: var(--fog-deep);
 }
 
 .tile img {
   width: 100%;
-  aspect-ratio: 1;
+  height: 100%;
   object-fit: cover;
 }
 
-.tile span {
+.tile__name,
+.tile__note {
   display: block;
+}
+
+.tile__name {
   padding-top: var(--s2);
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.tile__note {
+  max-width: 24rem;
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .tile img {
-    transition: clip-path 520ms var(--ease);
+    transition: transform 900ms var(--ease);
   }
 
   .tile:hover img {
-    clip-path: inset(0.6rem);
+    transform: scale(1.03);
   }
 }
 
 @media (max-width: 47.99rem) {
   .tiles {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--s4) var(--s3);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s5) var(--s3);
+  }
+
+  .tile picture {
+    aspect-ratio: 1;
+  }
+
+  .tile__name {
+    font-size: 1.1875rem;
+  }
+
+  .tile__note {
+    font-size: var(--text-small);
   }
 }
