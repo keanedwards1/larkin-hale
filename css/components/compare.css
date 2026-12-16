@@ -1,4 +1,9 @@
-/* The drawing and the finished room share one frame. The line between them moves. */
+/*
+  The drawing and the finished room share one frame. The line between them moves.
+  The sheet slides right by --at and the drawing inside it slides back by the same
+  amount, so the drawing stays still while its left edge moves. These are only
+  transforms, so the browser never repaints either picture.
+*/
 .compare__frame {
   --at: 100%;
   position: relative;
@@ -7,6 +12,10 @@
   width: 100%;
   overflow: hidden;
   background: var(--fog-deep);
+  cursor: ew-resize;
+  user-select: none;
+  /* A finger moving up or down always scrolls the page. Only sideways moves the line. */
+  touch-action: pan-y pinch-zoom;
 }
 
 .compare__frame img {
@@ -15,15 +24,77 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
 }
 
-/* The photograph shows to the left of the line and the drawing to the right of it. */
-.compare__sheet {
+.compare__sheet,
+.compare__drawing,
+.compare__line {
   position: absolute;
   inset: 0;
-  clip-path: inset(0 0 0 var(--at));
+  pointer-events: none;
+  will-change: transform;
 }
 
+.compare__sheet {
+  overflow: hidden;
+  transform: translateX(var(--at));
+}
+
+.compare__drawing {
+  transform: translateX(calc(-1 * var(--at)));
+}
+
+/* Ink, the weight of the drawing's own lines. */
+.compare__line {
+  border-left: 1px solid var(--ink);
+  transform: translateX(var(--at));
+}
+
+.is-gliding :is(.compare__sheet, .compare__drawing, .compare__line) {
+  transition: transform var(--glide) var(--ease-in-out);
+}
+
+.compare__handle {
+  position: absolute;
+  top: 50%;
+  left: -0.5px;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--fog);
+  transform: translate(-50%, -50%);
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.compare__handle svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .compare__frame:hover .compare__handle {
+    background: var(--ink);
+    color: var(--fog);
+  }
+}
+
+.is-held .compare__handle {
+  background: var(--ink);
+  color: var(--fog);
+}
+
+/* For keyboards and screen readers. Pointers drag the frame itself. */
 .compare__input {
   position: absolute;
   inset: 0;
@@ -31,42 +102,11 @@
   height: 100%;
   margin: 0;
   opacity: 0;
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-
-.compare__line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--at);
-  width: 2px;
-  margin-left: -1px;
-  background: var(--orange);
   pointer-events: none;
 }
 
-.compare__line svg {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 3rem;
-  max-width: none;
-  height: 3rem;
-  background: var(--orange);
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.5;
-  transform: translate(-50%, -50%);
-  transition: transform 420ms var(--ease);
-}
-
-.compare__input:hover + .compare__line svg {
-  transform: translate(-50%, -50%) scale(1.12);
-}
-
-.compare__input:focus-visible + .compare__line svg {
-  outline: 2px solid #fff;
+.compare__input:focus-visible + .compare__line .compare__handle {
+  outline: 2px solid var(--orange);
   outline-offset: 3px;
 }
 

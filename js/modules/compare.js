@@ -1,21 +1,67 @@
-import { prefersReducedMotion } from './motion.js';
+import { clamp, prefersReducedMotion } from './motion.js';
 
 const REST = 74; // leaves a strip of the drawing in view, so the line asks to be moved
+const TAP = 6; // pixels a pointer may wander and still count as a tap
 
-/** Slides between the drawing and the finished room. It is a native range input underneath. */
+/**
+ * Slides between the drawing and the finished room. Pointers drag the frame, and the
+ * page keeps every up and down movement. A range input serves keyboards and screen readers.
+ */
 export function initCompare() {
   const frame = document.querySelector('.compare__frame');
   const input = frame.querySelector('.compare__input');
-  let frameId = 0;
+  let drag = null;
+  let touched = false;
 
-  function set(value) {
+  function set(value, glide = 0) {
+    const still = !glide || prefersReducedMotion();
+    frame.classList.toggle('is-gliding', !still);
+    frame.style.setProperty('--glide', `${glide}ms`);
     frame.style.setProperty('--at', `${value}%`);
     input.value = String(value);
     input.setAttribute('aria-valuetext', `${Math.round(value)}% finished room`);
   }
 
+  /** Where the pointer is across the frame, from 0 to 100. */
+  function place(event) {
+    const box = frame.getBoundingClientRect();
+    return clamp((event.clientX - box.left) / box.width) * 100;
+  }
+
+  frame.addEventListener('pointerdown', (event) => {
+    if (event.button || !event.isPrimary) return;
+    touched = true;
+    drag = { id: event.pointerId, from: event.clientX, moved: false };
+  });
+
+  frame.addEventListener('pointermove', (event) => {
+    if (event.pointerId !== drag?.id) return;
+    if (!drag.moved) {
+      if (Math.abs(event.clientX - drag.from) < TAP) return;
+      drag.moved = true;
+      frame.setPointerCapture(drag.id);
+      frame.classList.add('is-held');
+    }
+    set(place(event));
+  });
+
+  frame.addEventListener('pointerup', (event) => {
+    if (event.pointerId !== drag?.id) return;
+    if (!drag.moved) set(place(event), 600);
+    release();
+  });
+
+  // The browser cancels the pointer when a touch turns out to be a scroll.
+  frame.addEventListener('pointercancel', release);
+  frame.addEventListener('lostpointercapture', release);
+
+  function release() {
+    drag = null;
+    frame.classList.remove('is-held');
+  }
+
   input.addEventListener('input', () => {
-    cancelAnimationFrame(frameId);
+    touched = true;
     set(Number(input.value));
   });
 
@@ -26,11 +72,5 @@ export function initCompare() {
 
   // The page opens on the drawing, and the room fills in across it once.
   set(0);
-  const begin = performance.now() + 450;
-  const step = (now) => {
-    const t = Math.min(1, Math.max(0, (now - begin) / 1700));
-    set(REST * (1 - (1 - t) ** 4));
-    if (t < 1) frameId = requestAnimationFrame(step);
-  };
-  frameId = requestAnimationFrame(step);
+  setTimeout(() => touched || set(REST, 1600), 450);
 }
